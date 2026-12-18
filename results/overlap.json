@@ -1,0 +1,117 @@
+{
+ "within_split": {
+  "test": {
+   "rows": 867,
+   "empty_rows": 5,
+   "distinct_nonempty": 861,
+   "duplicate_rows (beyond first copy)": 1,
+   "keys_with_copies": 1
+  },
+  "validation": {
+   "rows": 13460,
+   "empty_rows": 0,
+   "distinct_nonempty": 13448,
+   "duplicate_rows (beyond first copy)": 12,
+   "keys_with_copies": 12
+  },
+  "train": {
+   "rows": 985787,
+   "distinct_keys": 927959,
+   "duplicate_rows (beyond first copy)": 57828,
+   "keys_with_copies": 52029
+  }
+ },
+ "exact_cross_split": {
+  "train rows whose sentence is in test": 46,
+  "test rows that also occur in train": 40,
+  "validation rows whose sentence is in test": 359,
+  "test rows that also occur in validation": 359,
+  "train rows whose sentence is in validation": 1842,
+  "validation rows that also occur in train": 1534
+ },
+ "near_duplicate_vs_test (non-exact)": {
+  "rows by best containment score": {
+   "train": {
+    "[0.3, 0.5]": 10181,
+    "[0.5, 0.7]": 4586,
+    "[0.7, 0.9]": 539,
+    "[0.9, 1.0]": 3944
+   },
+   "validation": {
+    "[0.3, 0.5]": 137,
+    "[0.5, 0.7]": 55,
+    "[0.7, 0.9]": 10,
+    "[0.9, 1.0]": 77
+   }
+  },
+  "BROAD (excluded)": {
+   "train": {
+    "rows": 5467,
+    "test rows hit": 196
+   },
+   "validation": {
+    "rows": 104,
+    "test rows hit": 71
+   }
+  },
+  "STRICT (same sentence, lightly edited)": {
+   "train": {
+    "rows": 210,
+    "test rows hit": 76
+   },
+   "validation": {
+    "rows": 30,
+    "test rows hit": 40
+   }
+  }
+ },
+ "test rows with an exact or STRICT near-duplicate in train/validation": 401,
+ "excluded_for_test_overlap (exact + BROAD)": {
+  "train": 5513,
+  "validation": 463
+ },
+ "examples_strict": [
+  {
+   "split": "validation",
+   "row": 5,
+   "test_row": 5,
+   "shared_trigrams": 16,
+   "test": "सरकार ने नवम्बर , 2007 में सिंगापुर में आसियान - भारत और पूर्व एशिया शिखर सम्मेलनों में भाग लेकर अपनी"
+  },
+  {
+   "split": "validation",
+   "row": 23,
+   "test_row": 25,
+   "shared_trigrams": 12,
+   "test": "2015 - 16 के फाइनेंशियल ईयर में ओवीएल का नेट लॉस 2,093.50 करोड़ रुपये का था ।"
+  },
+  {
+   "split": "validation",
+   "row": 35,
+   "test_row": 38,
+   "shared_trigrams": 7,
+   "test": "जांच दल इस संबंध में अदालत की अनुमति लेगा ।"
+  },
+  {
+   "split": "validation",
+   "row": 35,
+   "test_row": 37,
+   "shared_trigrams": 6,
+   "test": "राज्य के पुलिस प्रमुख लोकनाथ बेहरा ने कहा ,"
+  },
+  {
+   "split": "validation",
+   "row": 53,
+   "test_row": 56,
+   "shared_trigrams": 35,
+   "test": "भारत निर्यात सब्सिडियों का बड़ा उपयोगकर्ता देश नहीं है और विश्व व्यापार संगठन ( डब्ल्यूटीओ ) के प्रति भारत की अधिसूचना के अनुसार भारत में वर्ष 2006 - 7 एवं 2009 - 10 निर्यात पर किसी भी प्रकार की निर्यात सब्सिडी नहीं दी है ।"
+  },
+  {
+   "split": "validation",
+   "row": 69,
+   "test_row": 73,
+   "shared_trigrams": 10,
+   "test": "आप बीमा पालिसी चाहते हैं , आप निजी कंपनी के पास जाते हैं ।"
+  }
+ ]
+}

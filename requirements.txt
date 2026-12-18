@@ -1,0 +1,11 @@
+# CPU-side scripts (data audit, dedup, cleaning, tokenizer stats, scoring).
+# GPU notebooks pin their own training/inference packages in their first cell.
+transformers==4.57.1
+tokenizers==0.22.2
+huggingface_hub
+sentencepiece
+protobuf
+jinja2
+numpy
+pandas
+pytest

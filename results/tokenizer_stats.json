@@ -1,0 +1,117 @@
+{
+ "google/gemma-3-1b-it": {
+  "vocab_size": 262145,
+  "tokens_per_sentence_mean": 29.0,
+  "tokens_per_sentence_p95": 60,
+  "tokens_per_word": 1.26,
+  "answer_json_tokens_mean": 36.1,
+  "answer_json_tokens_p95": 84,
+  "example": [
+   "गुजरात",
+   "▁हाईकोर्ट",
+   "▁ने",
+   "▁मंगलवार",
+   "▁को",
+   "▁कांग्रेस",
+   "▁नेता",
+   "▁अहमद",
+   "▁पटेल",
+   "▁पर",
+   "▁",
+   "5"
+  ]
+ },
+ "meta-llama/Llama-3.2-1B-Instruct": {
+  "vocab_size": 128256,
+  "tokens_per_sentence_mean": 59.5,
+  "tokens_per_sentence_p95": 124,
+  "tokens_per_word": 2.58,
+  "answer_json_tokens_mean": 42.4,
+  "answer_json_tokens_p95": 98,
+  "example": [
+   "à¤Ĺ",
+   "à¥ģà¤ľà¤°",
+   "à¤¾à¤¤",
+   "Ġà¤¹",
+   "à¤¾à¤Ī",
+   "à¤ķ",
+   "à¥ĭà¤°",
+   "à¥įà¤Ł",
+   "Ġà¤¨",
+   "à¥ĩ",
+   "Ġà¤®",
+   "à¤Ĥà¤Ĺà¤²"
+  ]
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct": {
+  "vocab_size": 151665,
+  "tokens_per_sentence_mean": 102.7,
+  "tokens_per_sentence_p95": 218,
+  "tokens_per_word": 4.46,
+  "answer_json_tokens_mean": 51.2,
+  "answer_json_tokens_p95": 122,
+  "example": [
+   "à¤Ĺ",
+   "à¥ģ",
+   "à¤ľ",
+   "à¤°",
+   "à¤¾à¤",
+   "¤",
+   "Ġà¤¹",
+   "à¤¾à¤",
+   "Ī",
+   "à¤ķ",
+   "à¥ĭ",
+   "à¤°"
+  ]
+ },
+ "Qwen/Qwen3-1.7B": {
+  "vocab_size": 151669,
+  "tokens_per_sentence_mean": 102.7,
+  "tokens_per_sentence_p95": 218,
+  "tokens_per_word": 4.46,
+  "answer_json_tokens_mean": 51.2,
+  "answer_json_tokens_p95": 122,
+  "example": [
+   "à¤Ĺ",
+   "à¥ģ",
+   "à¤ľ",
+   "à¤°",
+   "à¤¾à¤",
+   "¤",
+   "Ġà¤¹",
+   "à¤¾à¤",
+   "Ī",
+   "à¤ķ",
+   "à¥ĭ",
+   "à¤°"
+  ]
+ },
+ "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+  "vocab_size": 49152,
+  "tokens_per_sentence_mean": 121.9,
+  "tokens_per_sentence_p95": 254,
+  "tokens_per_word": 5.3,
+  "answer_json_tokens_mean": 58.6,
+  "answer_json_tokens_p95": 140,
+  "example": [
+   "à¤",
+   "Ĺ",
+   "à¥ģ",
+   "à¤",
+   "ľ",
+   "à¤°",
+   "à¤¾",
+   "à¤¤",
+   "Ġà¤",
+   "¹",
+   "à¤¾",
+   "à¤"
+  ]
+ },
+ "_note": {
+  "sentences": 864,
+  "words": 19893,
+  "words_per_sentence_mean": 23.0
+ }
+}

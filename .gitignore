@@ -1,0 +1,11 @@
+data/raw/
+data/processed/*.jsonl
+data/interim/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+outputs/
+checkpoints/
+wandb/
