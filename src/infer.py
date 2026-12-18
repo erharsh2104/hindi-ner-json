@@ -36,7 +36,7 @@ def load_model(model_id: str, adapter: str | None, dtype: str):
     tok = AutoTokenizer.from_pretrained(model_id)
     tok.padding_side = "left"                     # decoder-only batching: pad on the left
     model = AutoModelForCausalLM.from_pretrained(
-        model_id, torch_dtype=DTYPES[dtype], attn_implementation="eager").to("cuda")
+        model_id, dtype=DTYPES[dtype], attn_implementation="eager").to("cuda")
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter).merge_and_unload()   # merge for speed

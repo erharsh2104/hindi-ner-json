@@ -6,6 +6,13 @@ Design choices (see README for the reasoning):
     so the model is not trained to reproduce the instruction or the sentence.
   - Precision: T4 has no bf16; Gemma 3 was trained in bf16 and is reported to overflow in fp16.
     A 1B model is only ~4 GB in fp32, so we train in plain fp32 by default (--dtype fp16 to try mixed precision).
+  - Memory (first smoke test went OOM on a 15 GB T4 at batch 8 x 320 tokens, both fp32 and fp16):
+      * Gemma 3's vocabulary is 262k tokens, so full logits for one batch are ~2.7 GB in fp32 and the
+        cross-entropy holds several copies. The loss only covers answer tokens, so lm_head is run only
+        on the positions that predict an answer token (AnswerOnlyLossTrainer). Same loss value.
+      * Activations of 26 layers at 8 x 320 tokens were ~11-14 GB -> gradient checkpointing (on by default).
+      * group_by_length batches sentences of similar length (less padding); its first batch is the
+        longest one, so an OOM shows up at step 1, not halfway through.
   - Prompt = the zero-shot prompt from src/prompt.py, identical to the baseline's.
   - Checkpoints every --save-steps; the best one is picked later on validation F1 (src/select_checkpoint.py),
     never on test.
@@ -22,7 +29,10 @@ import os
 import time
 from pathlib import Path
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # before torch touches CUDA
+
 import torch
+import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
 from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback,
                           TrainingArguments, set_seed)
@@ -60,6 +70,33 @@ class Collator:
         return {"input_ids": torch.tensor(ids), "labels": torch.tensor(lab), "attention_mask": torch.tensor(att)}
 
 
+class AnswerOnlyLossTrainer(Trainer):
+    """Causal-LM loss where lm_head runs only on positions whose next token is an answer token.
+
+    Mathematically the same loss as the model's own (token-level mean cross-entropy over labels != -100),
+    but the (tokens x 262k) logits tensor shrinks from every position to the ~20-40% that are answer tokens.
+    """
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        lm = self.accelerator.unwrap_model(model).get_base_model()   # Gemma3ForCausalLM, LoRA layers inside
+        # Calling the inner model skips accelerate's autocast wrapper on forward(), so apply it here.
+        with torch.autocast("cuda", dtype=torch.float16, enabled=self.args.fp16):
+            hidden = lm.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"],
+                              use_cache=False).last_hidden_state
+        target = inputs["labels"][:, 1:]
+        keep = target != -100
+        logits = lm.lm_head(hidden[:, :-1][keep].float())            # (n_answer_tokens, vocab), fp32
+        cap = lm.config.final_logit_softcapping
+        if cap is not None:
+            logits = torch.tanh(logits / cap) * cap
+        loss = F.cross_entropy(logits, target[keep], reduction="sum")
+        # With gradient accumulation the Trainer passes the token count of the whole accumulated batch
+        # (and then does not divide by the number of micro-batches itself); at eval it passes nothing.
+        denom = num_items_in_batch if num_items_in_batch is not None else keep.sum()
+        loss = loss / torch.as_tensor(denom, device=loss.device, dtype=loss.dtype)
+        return (loss, {"loss": loss}) if return_outputs else loss
+
+
 class NanGuard(TrainerCallback):
     """Stop early if the loss becomes NaN/inf (what fp16 overflow looks like)."""
     def on_log(self, args, state, control, logs=None, **kw):
@@ -88,6 +125,8 @@ def main() -> None:
     ap.add_argument("--lora-dropout", type=float, default=0.05)
     ap.add_argument("--save-steps", type=int, default=150)
     ap.add_argument("--limit", type=int, default=None, help="use only the first N training rows")
+    ap.add_argument("--no-grad-ckpt", action="store_true", help="disable gradient checkpointing")
+    ap.add_argument("--no-group-by-length", action="store_true")
     a = ap.parse_args()
 
     set_seed(a.seed)
@@ -104,7 +143,8 @@ def main() -> None:
     print(f"train {len(train_ds)} (dropped {n_dropped} > {a.max_len} tokens), val {len(val_ds)}, "
           f"tokens/example median {lens[len(lens) // 2]} max {lens[-1]}, total {sum(lens):,}")
 
-    model = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=torch.float32, attn_implementation="eager")
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.float32, attn_implementation="eager")
+    model.config.use_cache = False
     lora = LoraConfig(r=a.lora_r, lora_alpha=a.lora_alpha, lora_dropout=a.lora_dropout, bias="none",
                       task_type="CAUSAL_LM",
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
@@ -120,13 +160,15 @@ def main() -> None:
         learning_rate=a.lr, lr_scheduler_type="cosine", warmup_ratio=0.03, weight_decay=0.0,
         optim="adamw_torch", max_grad_norm=1.0,
         fp16=(a.dtype == "fp16"), bf16=False,
+        gradient_checkpointing=not a.no_grad_ckpt, gradient_checkpointing_kwargs={"use_reentrant": False},
+        group_by_length=not a.no_group_by_length,
         logging_steps=10, eval_strategy="steps", eval_steps=a.save_steps,
         save_strategy="steps", save_steps=a.save_steps, save_only_model=True,
         report_to="none", remove_unused_columns=False, dataloader_num_workers=2,
         label_names=["labels"],   # PeftModel hides the base signature; without this eval loss is silently skipped
     )
-    trainer = Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=val_ds,
-                      data_collator=Collator(tok.pad_token_id), callbacks=[NanGuard()])
+    trainer = AnswerOnlyLossTrainer(model=model, args=args, train_dataset=train_ds, eval_dataset=val_ds,
+                                    data_collator=Collator(tok.pad_token_id), callbacks=[NanGuard()])
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.perf_counter()
@@ -140,6 +182,8 @@ def main() -> None:
         "dropped_too_long": n_dropped, "train_tokens_total": sum(lens), "seed": a.seed, "dtype": a.dtype,
         "epochs": a.epochs, "max_steps": a.max_steps, "lr": a.lr, "batch_size": a.batch_size,
         "grad_accum": a.grad_accum, "effective_batch": a.batch_size * a.grad_accum, "max_len": a.max_len,
+        "grad_ckpt": not a.no_grad_ckpt, "group_by_length": not a.no_group_by_length,
+        "loss": "answer tokens only, lm_head on answer positions only",
         "lora": {"r": a.lora_r, "alpha": a.lora_alpha, "dropout": a.lora_dropout, "targets": "all attn+mlp proj"},
         "trainable_params": trainable, "total_params": total,
         "gpu": torch.cuda.get_device_name(0), "train_seconds": round(secs, 1),
