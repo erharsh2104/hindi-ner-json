@@ -104,3 +104,25 @@ title-only removed 2,075, function-word entity removed 525, NFC 678.
   DATE entity, which would under-state the base model. We report both; claims must hold under both.
 - ~12% of the base model's predicted entities are text that does not occur in the sentence (291 / 2,404 for 4-shot).
 - Inference time on T4 (fp32, batch 32 / 16): 358 s for 0-shot, 643 s for 4-shot (867 rows).
+
+## Training setup and smoke test (notebooks/02_smoke_test.ipynb, Kaggle 2x T4)
+- Run 1 (batch 8 x up to 320 tokens, no gradient checkpointing) ran out of memory on a 15 GB T4 in both fp32
+  and fp16. Two causes: Gemma 3's 262k-token vocabulary (full logits ~2.7 GB in fp32, several copies inside the
+  cross-entropy) and the activations of 26 layers (~11-14 GB).
+- Fix, without changing the hyper-parameters (batch 8 x accum 2, lr 2e-4, 1 epoch):
+  lm_head is applied only at positions whose next token is an answer token (the loss is masked to those anyway;
+  a CPU test on a tiny random Gemma 3 shows the same loss and gradients as the model's own loss, max diff < 1e-5),
+  gradient checkpointing, and length-grouped batches (less padding; the longest batch comes first, so OOM shows at step 1).
+- Run 2, 40 steps each, same data and seed:
+
+| | s / 40 steps | est. 1 epoch (933 steps) | peak GPU mem | loss at steps 10/20/30/40 |
+|---|---|---|---|---|
+| fp32 | 187.3 | ~65-73 min | 7.81 GB | 0.361 / 0.214 / 0.141 / 0.141 |
+| fp16 mixed | 75.8 | ~30 min | 7.81 GB | 0.410 / 0.214 / 0.138 / 0.136 |
+
+  (The first 40 steps are the longest batches, so the epoch estimates are upper bounds.)
+- Chosen: **fp32**. fp16 was 2.5x faster with the same loss and no overflow in 40 steps, but Gemma 3 was trained in
+  bf16 and is reported to overflow in fp16; a failure deep into a 3-run job would cost more than the ~1.5 h saved,
+  and fp32 matches the precision used for every inference run (baseline included).
+- After only 40 steps the adapter already gives 0 / 300 invalid JSON on validation (strict F1 0.446, P 0.585 / R 0.361);
+  the base model needed 4 examples to get below 16% invalid.
