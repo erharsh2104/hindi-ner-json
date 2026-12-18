@@ -1,0 +1,17 @@
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s1234/checkpoint-300",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 27.8,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 1800,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}

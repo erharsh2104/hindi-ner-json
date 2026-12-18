@@ -31,6 +31,7 @@ SYSTEMS = [
     ("ft_filtered_s42", "LoRA, cleaned data, seed 42 (main)"),
     ("ft_filtered_s1234", "LoRA, cleaned data, seed 1234"),
     ("ft_unfiltered_s42", "LoRA, uncleaned data, seed 42 (ablation)"),
+    ("ft_filtered_s42_nogroup", "LoRA, cleaned data, seed 42, random batch order (control)"),
 ]
 COMPARISONS = [
     ("ft_filtered_s42", "baseline_4shot", "Fine-tuned (main) vs best baseline"),
@@ -38,9 +39,10 @@ COMPARISONS = [
     ("ft_filtered_s42", "ft_unfiltered_s42", "Ablation: cleaned vs uncleaned training data"),
     ("ft_filtered_s1234", "ft_unfiltered_s42", "Ablation, second seed of the cleaned run"),
     ("ft_filtered_s42", "ft_filtered_s1234", "Seed 42 vs seed 1234 (same data)"),
+    ("ft_filtered_s42_nogroup", "ft_filtered_s42", "Control: random vs length-grouped batch order"),
 ]
 TRAIN_RUN = {"ft_filtered_s42": "filtered_s42", "ft_filtered_s1234": "filtered_s1234",
-             "ft_unfiltered_s42": "unfiltered_s42"}
+             "ft_unfiltered_s42": "unfiltered_s42", "ft_filtered_s42_nogroup": "filtered_s42_nogroup"}
 MODES = ("strict", "lenient")
 N_BOOT = 10_000
 

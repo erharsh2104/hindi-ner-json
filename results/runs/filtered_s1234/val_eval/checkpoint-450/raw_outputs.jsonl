@@ -1,0 +1,300 @@
+{"idx": 398, "raw": "{\"entities\": [{\"text\": \"त्रिपुरा\", \"type\": \"LOC\"}]}"}
+{"idx": 429, "raw": "{\"entities\": [{\"text\": \"अरुण जेटली\", \"type\": \"PER\"}]}"}
+{"idx": 449, "raw": "{\"entities\": [{\"text\": \"गुजरात विधानसभा\", \"type\": \"ORG\"}]}"}
+{"idx": 511, "raw": "{\"entities\": [{\"text\": \"आर्ट इंस्टीट्यूट ऑफ शिकागो\", \"type\": \"ORG\"}]}"}
+{"idx": 522, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 604, "raw": "{\"entities\": [{\"text\": \"दक्षिण अफ्रीका\", \"type\": \"LOC\"}]}"}
+{"idx": 669, "raw": "{\"entities\": []}"}
+{"idx": 759, "raw": "{\"entities\": [{\"text\": \"कर्नाटक\", \"type\": \"LOC\"}, {\"text\": \"महाराष्ट्र\", \"type\": \"LOC\"}]}"}
+{"idx": 787, "raw": "{\"entities\": []}"}
+{"idx": 862, "raw": "{\"entities\": [{\"text\": \"ओजोन एक्शन\", \"type\": \"ORG\"}]}"}
+{"idx": 892, "raw": "{\"entities\": [{\"text\": \"भारत सरकार\", \"type\": \"ORG\"}]}"}
+{"idx": 957, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 986, "raw": "{\"entities\": [{\"text\": \"राजस्थान\", \"type\": \"LOC\"}]}"}
+{"idx": 994, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}, {\"text\": \"मॉरिशस\", \"type\": \"LOC\"}, {\"text\": \"प्रविन्द जगन्नाथ\", \"type\": \"PER\"}]}"}
+{"idx": 1000, "raw": "{\"entities\": [{\"text\": \"माइकल वॉल्फ\", \"type\": \"PER\"}]}"}
+{"idx": 1232, "raw": "{\"entities\": [{\"text\": \"तहरीकहुल्ला मुजाहिद\", \"type\": \"PER\"}]}"}
+{"idx": 1273, "raw": "{\"entities\": [{\"text\": \"एचडीआईएल\", \"type\": \"ORG\"}]}"}
+{"idx": 1299, "raw": "{\"entities\": [{\"text\": \"गुजरात\", \"type\": \"LOC\"}]}"}
+{"idx": 1365, "raw": "{\"entities\": [{\"text\": \"हान्स वर्नर\", \"type\": \"PER\"}]}"}
+{"idx": 1429, "raw": "{\"entities\": []}"}
+{"idx": 1462, "raw": "{\"entities\": [{\"text\": \"नितिन गडकरी\", \"type\": \"PER\"}]}"}
+{"idx": 1501, "raw": "{\"entities\": []}"}
+{"idx": 1515, "raw": "{\"entities\": [{\"text\": \"पैनासोनिक\", \"type\": \"ORG\"}]}"}
+{"idx": 1517, "raw": "{\"entities\": [{\"text\": \"तिरुपति\", \"type\": \"LOC\"}]}"}
+{"idx": 1521, "raw": "{\"entities\": [{\"text\": \"राहुल गांधी\", \"type\": \"PER\"}]}"}
+{"idx": 1556, "raw": "{\"entities\": [{\"text\": \"केजरीवाल\", \"type\": \"PER\"}]}"}
+{"idx": 1613, "raw": "{\"entities\": [{\"text\": \"कर्नाटक\", \"type\": \"LOC\"}, {\"text\": \"निर्मला सीतारमण\", \"type\": \"PER\"}, {\"text\": \"कांग्रेस\", \"type\": \"ORG\"}, {\"text\": \"जयराम रमेश\", \"type\": \"PER\"}, {\"text\": \"ऑस्कर फर्नांडीज\", \"type\": \"PER\"}, {\"text\": \"केसी राममूर्ति\", \"type\": \"PER\"}, {\"text\": \"राज्यसभा\", \"type\": \"ORG\"}]}"}
+{"idx": 1623, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 1663, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 1686, "raw": "{\"entities\": [{\"text\": \"दिनेश कार्तिक\", \"type\": \"PER\"}]}"}
+{"idx": 1720, "raw": "{\"entities\": [{\"text\": \"निस\", \"type\": \"LOC\"}]}"}
+{"idx": 1726, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 1753, "raw": "{\"entities\": [{\"text\": \"पोलैंड\", \"type\": \"LOC\"}]}"}
+{"idx": 1756, "raw": "{\"entities\": [{\"text\": \"अटलैटिस\", \"type\": \"LOC\"}]}"}
+{"idx": 1762, "raw": "{\"entities\": []}"}
+{"idx": 1841, "raw": "{\"entities\": [{\"text\": \"देवेन्द्र चौधरी\", \"type\": \"PER\"}]}"}
+{"idx": 1900, "raw": "{\"entities\": [{\"text\": \"त्रिनिदाद और टोबैगो\", \"type\": \"LOC\"}]}"}
+{"idx": 1901, "raw": "{\"entities\": [{\"text\": \"आनंद शर्मा\", \"type\": \"PER\"}, {\"text\": \"तृणमूल कांग्रेस\", \"type\": \"ORG\"}]}"}
+{"idx": 1920, "raw": "{\"entities\": [{\"text\": \"मसूद अजहर\", \"type\": \"PER\"}]}"}
+{"idx": 2028, "raw": "{\"entities\": []}"}
+{"idx": 2054, "raw": "{\"entities\": [{\"text\": \" अखिल भारतीय व्हिप सम्मेलन\", \"type\": \"ORG\"}]}"}
+{"idx": 2135, "raw": "{\"entities\": [{\"text\": \"मुजफ्फरनगर\", \"type\": \"LOC\"}, {\"text\": \"देवबंद\", \"type\": \"LOC\"}, {\"text\": \"बिकापुर\", \"type\": \"LOC\"}, {\"text\": \"कर्नाटक\", \"type\": \"LOC\"}, {\"text\": \"देवदुर्ग\", \"type\": \"LOC\"}, {\"text\": \"बीदर\", \"type\": \"LOC\"}, {\"text\": \"हेब्बल\", \"type\": \"LOC\"}]}"}
+{"idx": 2172, "raw": "{\"entities\": [{\"text\": \"अमीना जे मोहम्मद\", \"type\": \"PER\"}]}"}
+{"idx": 2182, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 2189, "raw": "{\"entities\": [{\"text\": \"बीजेपी\", \"type\": \"ORG\"}]}"}
+{"idx": 2201, "raw": "{\"entities\": []}"}
+{"idx": 2247, "raw": "{\"entities\": [{\"text\": \"भाजपा\", \"type\": \"ORG\"}]}"}
+{"idx": 2251, "raw": "{\"entities\": [{\"text\": \"एरिक\", \"type\": \"PER\"}]}"}
+{"idx": 2268, "raw": "{\"entities\": [{\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 2277, "raw": "{\"entities\": []}"}
+{"idx": 2326, "raw": "{\"entities\": [{\"text\": \"स्टीव जॉब्स\", \"type\": \"PER\"}]}"}
+{"idx": 2350, "raw": "{\"entities\": [{\"text\": \"कैरोलीन लुकास\", \"type\": \"PER\"}]}"}
+{"idx": 2357, "raw": "{\"entities\": []}"}
+{"idx": 2426, "raw": "{\"entities\": []}"}
+{"idx": 2481, "raw": "{\"entities\": [{\"text\": \"परमेश्वर\", \"type\": \"PER\"}]}"}
+{"idx": 2487, "raw": "{\"entities\": [{\"text\": \"पाक\", \"type\": \"LOC\"}]}"}
+{"idx": 2522, "raw": "{\"entities\": [{\"text\": \"आरबीआई\", \"type\": \"ORG\"}]}"}
+{"idx": 2525, "raw": "{\"entities\": [{\"text\": \"अमेरिका\", \"type\": \"LOC\"}, {\"text\": \"ब्रिटेन\", \"type\": \"LOC\"}, {\"text\": \"फ्रांस\", \"type\": \"LOC\"}, {\"text\": \"चीन\", \"type\": \"LOC\"}, {\"text\": \"तुर्की\", \"type\": \"LOC\"}, {\"text\": \"इंडोनेशिया\", \"type\": \"LOC\"}]}"}
+{"idx": 2531, "raw": "{\"entities\": [{\"text\": \"सीबीआई\", \"type\": \"ORG\"}]}"}
+{"idx": 2584, "raw": "{\"entities\": [{\"text\": \"मनोहर अगनानी\", \"type\": \"PER\"}]}"}
+{"idx": 2707, "raw": "{\"entities\": [{\"text\": \"बंगाल\", \"type\": \"LOC\"}]}"}
+{"idx": 2783, "raw": "{\"entities\": []}"}
+{"idx": 2803, "raw": "{\"entities\": []}"}
+{"idx": 2852, "raw": "{\"entities\": [{\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 2933, "raw": "{\"entities\": [{\"text\": \"नाकोडा पार्श्वनाथ\", \"type\": \"LOC\"}]}"}
+{"idx": 3052, "raw": "{\"entities\": [{\"text\": \"ब्राजील\", \"type\": \"LOC\"}]}"}
+{"idx": 3075, "raw": "{\"entities\": [{\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 3077, "raw": "{\"entities\": []}"}
+{"idx": 3088, "raw": "{\"entities\": [{\"text\": \"मोहन भागवत\", \"type\": \"PER\"}]}"}
+{"idx": 3135, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 3337, "raw": "{\"entities\": [{\"text\": \"मानव संसाधन विकास मंत्रालय\", \"type\": \"ORG\"}]}"}
+{"idx": 3371, "raw": "{\"entities\": [{\"text\": \"बेरी\", \"type\": \"PER\"}]}"}
+{"idx": 3386, "raw": "{\"entities\": [{\"text\": \"डोनाल्ड ट्रंप\", \"type\": \"PER\"}]}"}
+{"idx": 3434, "raw": "{\"entities\": []}"}
+{"idx": 3461, "raw": "{\"entities\": [{\"text\": \"सलमान खान\", \"type\": \"PER\"}, {\"text\": \"सोनम कपूर\", \"type\": \"PER\"}, {\"text\": \"नील नितिन मुकेश\", \"type\": \"PER\"}, {\"text\": \"अरमान कोहली\", \"type\": \"PER\"}]}"}
+{"idx": 3470, "raw": "{\"entities\": []}"}
+{"idx": 3500, "raw": "{\"entities\": [{\"text\": \"मुंबई\", \"type\": \"LOC\"}]}"}
+{"idx": 3522, "raw": "{\"entities\": [{\"text\": \"बुबेर\", \"type\": \"PER\"}]}"}
+{"idx": 3536, "raw": "{\"entities\": [{\"text\": \"मनमोहन सिंह\", \"type\": \"PER\"}]}"}
+{"idx": 3564, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 3572, "raw": "{\"entities\": [{\"text\": \"जो बिडेन\", \"type\": \"PER\"}, {\"text\": \"कमला हैरिस\", \"type\": \"PER\"}]}"}
+{"idx": 3592, "raw": "{\"entities\": [{\"text\": \"इंडिगो\", \"type\": \"ORG\"}]}"}
+{"idx": 3688, "raw": "{\"entities\": [{\"text\": \"अनंत मोहन\", \"type\": \"PER\"}]}"}
+{"idx": 3830, "raw": "{\"entities\": [{\"text\": \"ऑस्ट्रेलियाः\", \"type\": \"LOC\"}]}"}
+{"idx": 3924, "raw": "{\"entities\": [{\"text\": \"आईएनएस अरिहंत\", \"type\": \"ORG\"}]}"}
+{"idx": 4045, "raw": "{\"entities\": []}"}
+{"idx": 4050, "raw": "{\"entities\": [{\"text\": \"भारतीय विज्ञान कांग्रेस\", \"type\": \"ORG\"}]}"}
+{"idx": 4054, "raw": "{\"entities\": []}"}
+{"idx": 4076, "raw": "{\"entities\": []}"}
+{"idx": 4088, "raw": "{\"entities\": [{\"text\": \"ऐनी सेक्सटन\", \"type\": \"PER\"}]}"}
+{"idx": 4208, "raw": "{\"entities\": []}"}
+{"idx": 4209, "raw": "{\"entities\": []}"}
+{"idx": 4255, "raw": "{\"entities\": [{\"text\": \"तेलंगाना राष्ट्र समिति\", \"type\": \"ORG\"}]}"}
+{"idx": 4411, "raw": "{\"entities\": [{\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 4437, "raw": "{\"entities\": [{\"text\": \"केरल सरकार के गृह मंत्रालय\", \"type\": \"ORG\"}]}"}
+{"idx": 4452, "raw": "{\"entities\": [{\"text\": \"नीदरलैंड स्पेस ऑफिस\", \"type\": \"ORG\"}]}"}
+{"idx": 4466, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 4489, "raw": "{\"entities\": []}"}
+{"idx": 4499, "raw": "{\"entities\": [{\"text\": \"शिवसेना\", \"type\": \"ORG\"}, {\"text\": \"भाजपा\", \"type\": \"ORG\"}]}"}
+{"idx": 4520, "raw": "{\"entities\": [{\"text\": \"शरद पवार\", \"type\": \"PER\"}]}"}
+{"idx": 4565, "raw": "{\"entities\": [{\"text\": \"अरविंदर सिंह लवली\", \"type\": \"PER\"}, {\"text\": \"देवेंद्र यादव\", \"type\": \"PER\"}, {\"text\": \"अभिषेक दत्त\", \"type\": \"PER\"}]}"}
+{"idx": 4581, "raw": "{\"entities\": []}"}
+{"idx": 4592, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 4598, "raw": "{\"entities\": [{\"text\": \"स्वप्निल जोशी\", \"type\": \"PER\"}]}"}
+{"idx": 4610, "raw": "{\"entities\": [{\"text\": \"शिशीशमहल\", \"type\": \"LOC\"}]}"}
+{"idx": 4615, "raw": "{\"entities\": [{\"text\": \"अनुष्का शर्मा\", \"type\": \"PER\"}]}"}
+{"idx": 4671, "raw": "{\"entities\": [{\"text\": \"इक्केरी\", \"type\": \"LOC\"}]}"}
+{"idx": 4703, "raw": "{\"entities\": [{\"text\": \"कश्मीर\", \"type\": \"LOC\"}]}"}
+{"idx": 4767, "raw": "{\"entities\": []}"}
+{"idx": 4785, "raw": "{\"entities\": [{\"text\": \"आईसीएमआर\", \"type\": \"ORG\"}]}"}
+{"idx": 4787, "raw": "{\"entities\": [{\"text\": \"सेनेगल\", \"type\": \"LOC\"}]}"}
+{"idx": 4808, "raw": "{\"entities\": [{\"text\": \"जल संसाधन\", \"type\": \"ORG\"}]}"}
+{"idx": 4855, "raw": "{\"entities\": [{\"text\": \"यवतमाल शहर\", \"type\": \"LOC\"}]}"}
+{"idx": 4859, "raw": "{\"entities\": [{\"text\": \"गिरि\", \"type\": \"PER\"}]}"}
+{"idx": 4928, "raw": "{\"entities\": [{\"text\": \"ज्ञानवापी मस्जिद\", \"type\": \"LOC\"}]}"}
+{"idx": 4958, "raw": "{\"entities\": [{\"text\": \"सीबीआइ\", \"type\": \"ORG\"}]}"}
+{"idx": 4986, "raw": "{\"entities\": [{\"text\": \"वरुण शर्मा\", \"type\": \"PER\"}]}"}
+{"idx": 5014, "raw": "{\"entities\": [{\"text\": \"अक्षय कुमार\", \"type\": \"PER\"}]}"}
+{"idx": 5061, "raw": "{\"entities\": [{\"text\": \"भारतीय आर्थिक एसोसिएशन\", \"type\": \"ORG\"}]}"}
+{"idx": 5092, "raw": "{\"entities\": [{\"text\": \"आयुष्मान खुराना\", \"type\": \"PER\"}]}"}
+{"idx": 5094, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 5126, "raw": "{\"entities\": []}"}
+{"idx": 5153, "raw": "{\"entities\": [{\"text\": \"उच्चतम न्यायालय\", \"type\": \"ORG\"}]}"}
+{"idx": 5168, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 5192, "raw": "{\"entities\": []}"}
+{"idx": 5231, "raw": "{\"entities\": [{\"text\": \"रजनीकांत\", \"type\": \"PER\"}, {\"text\": \"अक्षय कुमार\", \"type\": \"PER\"}, {\"text\": \"एमी जैक्सन\", \"type\": \"PER\"}]}"}
+{"idx": 5450, "raw": "{\"entities\": [{\"text\": \"छत्तीसगढ़\", \"type\": \"LOC\"}]}"}
+{"idx": 5462, "raw": "{\"entities\": [{\"text\": \"लाहौल\", \"type\": \"LOC\"}]}"}
+{"idx": 5481, "raw": "{\"entities\": [{\"text\": \"रोहित\", \"type\": \"PER\"}]}"}
+{"idx": 5487, "raw": "{\"entities\": [{\"text\": \"मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 5490, "raw": "{\"entities\": [{\"text\": \"डोंग्गूआन\", \"type\": \"LOC\"}, {\"text\": \"फ़ोशन\", \"type\": \"LOC\"}, {\"text\": \"शानवेइ\", \"type\": \"LOC\"}]}"}
+{"idx": 5493, "raw": "{\"entities\": [{\"text\": \"भारत सरकार\", \"type\": \"ORG\"}]}"}
+{"idx": 5521, "raw": "{\"entities\": [{\"text\": \"फतेह सागर झील\", \"type\": \"LOC\"}]}"}
+{"idx": 5524, "raw": "{\"entities\": [{\"text\": \"मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 5537, "raw": "{\"entities\": [{\"text\": \"फरहाद सामजी\", \"type\": \"PER\"}]}"}
+{"idx": 5577, "raw": "{\"entities\": [{\"text\": \"हैदराबाद हाउस\", \"type\": \"LOC\"}]}"}
+{"idx": 5673, "raw": "{\"entities\": [{\"text\": \"राखी सावंत\", \"type\": \"PER\"}]}"}
+{"idx": 5730, "raw": "{\"entities\": [{\"text\": \"औरंगाबाद\", \"type\": \"LOC\"}]}"}
+{"idx": 5732, "raw": "{\"entities\": [{\"text\": \"सीबीआई\", \"type\": \"ORG\"}]}"}
+{"idx": 5735, "raw": "{\"entities\": [{\"text\": \"ऑस्ट्रेलिया का उच्च न्यायालय\", \"type\": \"ORG\"}]}"}
+{"idx": 5741, "raw": "{\"entities\": [{\"text\": \"डेमलर\", \"type\": \"ORG\"}]}"}
+{"idx": 5742, "raw": "{\"entities\": []}"}
+{"idx": 5868, "raw": "{\"entities\": []}"}
+{"idx": 5952, "raw": "{\"entities\": [{\"text\": \"शाहिद कपूर\", \"type\": \"PER\"}, {\"text\": \"रणवीर सिंह\", \"type\": \"PER\"}]}"}
+{"idx": 6028, "raw": "{\"entities\": [{\"text\": \"पलामुरू विश्वविद्यालय\", \"type\": \"ORG\"}]}"}
+{"idx": 6033, "raw": "{\"entities\": [{\"text\": \"अनन्या\", \"type\": \"PER\"}]}"}
+{"idx": 6089, "raw": "{\"entities\": [{\"text\": \"गोवा\", \"type\": \"LOC\"}]}"}
+{"idx": 6125, "raw": "{\"entities\": [{\"text\": \"संयुक्त राज्य अमेरिका\", \"type\": \"LOC\"}]}"}
+{"idx": 6295, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 6372, "raw": "{\"entities\": [{\"text\": \"नाइक निशांत शर्मा\", \"type\": \"PER\"}]}"}
+{"idx": 6427, "raw": "{\"entities\": [{\"text\": \"लूला\", \"type\": \"PER\"}]}"}
+{"idx": 6442, "raw": "{\"entities\": [{\"text\": \"अलबानिया\", \"type\": \"PER\"}]}"}
+{"idx": 6610, "raw": "{\"entities\": [{\"text\": \"बायोमेडेमिक्स एवं वोंडफो\", \"type\": \"ORG\"}]}"}
+{"idx": 6614, "raw": "{\"entities\": [{\"text\": \"सीबीएसई बोर्ड परीक्षा\", \"type\": \"ORG\"}]}"}
+{"idx": 6729, "raw": "{\"entities\": [{\"text\": \"शाह\", \"type\": \"PER\"}]}"}
+{"idx": 6847, "raw": "{\"entities\": [{\"text\": \"सऊदी अरब\", \"type\": \"LOC\"}]}"}
+{"idx": 6878, "raw": "{\"entities\": []}"}
+{"idx": 6899, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 6913, "raw": "{\"entities\": []}"}
+{"idx": 6914, "raw": "{\"entities\": [{\"text\": \"इंदु बाला बब्बी\", \"type\": \"PER\"}]}"}
+{"idx": 6986, "raw": "{\"entities\": [{\"text\": \"दिल्ली सरकार\", \"type\": \"ORG\"}]}"}
+{"idx": 7187, "raw": "{\"entities\": []}"}
+{"idx": 7204, "raw": "{\"entities\": [{\"text\": \"करनाल\", \"type\": \"LOC\"}]}"}
+{"idx": 7277, "raw": "{\"entities\": [{\"text\": \"शाहरुख खान\", \"type\": \"PER\"}, {\"text\": \"अनुष्का शर्मा\", \"type\": \"PER\"}]}"}
+{"idx": 7326, "raw": "{\"entities\": [{\"text\": \"आगरा किला\", \"type\": \"LOC\"}, {\"text\": \"ताज महल\", \"type\": \"LOC\"}]}"}
+{"idx": 7331, "raw": "{\"entities\": [{\"text\": \"नरेन्द्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 7349, "raw": "{\"entities\": [{\"text\": \"ऑस्ट्रेलिया\", \"type\": \"LOC\"}]}"}
+{"idx": 7385, "raw": "{\"entities\": [{\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 7494, "raw": "{\"entities\": [{\"text\": \"सी एच कुमार\", \"type\": \"ORG\"}]}"}
+{"idx": 7553, "raw": "{\"entities\": []}"}
+{"idx": 7561, "raw": "{\"entities\": []}"}
+{"idx": 7650, "raw": "{\"entities\": []}"}
+{"idx": 7659, "raw": "{\"entities\": [{\"text\": \"जैश - ए - मोहम्मद\", \"type\": \"ORG\"}]}"}
+{"idx": 7667, "raw": "{\"entities\": [{\"text\": \"गुजरात\", \"type\": \"LOC\"}]}"}
+{"idx": 7675, "raw": "{\"entities\": [{\"text\": \"दीर एज - जोर\", \"type\": \"LOC\"}]}"}
+{"idx": 7678, "raw": "{\"entities\": [{\"text\": \"नायडू\", \"type\": \"PER\"}]}"}
+{"idx": 7708, "raw": "{\"entities\": []}"}
+{"idx": 7773, "raw": "{\"entities\": [{\"text\": \"अंगद\", \"type\": \"PER\"}]}"}
+{"idx": 7879, "raw": "{\"entities\": [{\"text\": \"कृषि एवं सहकारिता विभाग\", \"type\": \"ORG\"}]}"}
+{"idx": 7981, "raw": "{\"entities\": [{\"text\": \"जीएसटी परिषद\", \"type\": \"ORG\"}]}"}
+{"idx": 8041, "raw": "{\"entities\": []}"}
+{"idx": 8047, "raw": "{\"entities\": [{\"text\": \"जापान\", \"type\": \"LOC\"}]}"}
+{"idx": 8078, "raw": "{\"entities\": []}"}
+{"idx": 8080, "raw": "{\"entities\": [{\"text\": \"नीरज पांडे\", \"type\": \"PER\"}]}"}
+{"idx": 8107, "raw": "{\"entities\": [{\"text\": \"गिरिज्जीम पर्वत\", \"type\": \"LOC\"}, {\"text\": \"एबाल पर्वत\", \"type\": \"LOC\"}]}"}
+{"idx": 8184, "raw": "{\"entities\": [{\"text\": \"राजनाथ सिंह\", \"type\": \"PER\"}, {\"text\": \"उमा भारती\", \"type\": \"PER\"}, {\"text\": \"कलराज मिश्रा\", \"type\": \"PER\"}, {\"text\": \"सूर्य प्रताप शाही\", \"type\": \"PER\"}]}"}
+{"idx": 8196, "raw": "{\"entities\": []}"}
+{"idx": 8280, "raw": "{\"entities\": [{\"text\": \"भारत मवी\", \"type\": \"PER\"}, {\"text\": \"राकेश\", \"type\": \"PER\"}, {\"text\": \"राजेश भभोर\", \"type\": \"PER\"}, {\"text\": \"मणि भभोर\", \"type\": \"PER\"}, {\"text\": \"शैलेश बैरिया\", \"type\": \"PER\"}, {\"text\": \"दिनेश परमार\", \"type\": \"PER\"}, {\"text\": \"नरसिंह मवी\", \"type\": \"PER\"}, {\"text\": \"मणि भभोर\", \"type\": \"PER\"}, {\"text\": \"शैलेश बैरिया\", \"type\": \"PER\"}, {\"text\": \"दिनेश परमार\", \"type\": \"PER\"}, {\"text\": \"नरसिंह मवी\", \"type\": \"PER\"}]}"}
+{"idx": 8434, "raw": "{\"entities\": [{\"text\": \"टाइगर\", \"type\": \"PER\"}]}"}
+{"idx": 8484, "raw": "{\"entities\": [{\"text\": \"चौहान\", \"type\": \"PER\"}]}"}
+{"idx": 8490, "raw": "{\"entities\": [{\"text\": \"चीन\", \"type\": \"LOC\"}, {\"text\": \"अमेरिका\", \"type\": \"LOC\"}, {\"text\": \"यूएई\", \"type\": \"LOC\"}, {\"text\": \"नाईजीरिया\", \"type\": \"LOC\"}, {\"text\": \"हांगकांग\", \"type\": \"LOC\"}, {\"text\": \"श्रीलंका\", \"type\": \"LOC\"}]}"}
+{"idx": 8499, "raw": "{\"entities\": []}"}
+{"idx": 8507, "raw": "{\"entities\": [{\"text\": \"गुजरात\", \"type\": \"LOC\"}]}"}
+{"idx": 8509, "raw": "{\"entities\": [{\"text\": \"अमेरिका\", \"type\": \"LOC\"}]}"}
+{"idx": 8517, "raw": "{\"entities\": [{\"text\": \"आईएएफ\", \"type\": \"ORG\"}]}"}
+{"idx": 8613, "raw": "{\"entities\": [{\"text\": \"बिहार\", \"type\": \"LOC\"}]}"}
+{"idx": 8666, "raw": "{\"entities\": [{\"text\": \"विराट कोहली\", \"type\": \"PER\"}]}"}
+{"idx": 8732, "raw": "{\"entities\": [{\"text\": \"गाजियाबाद\", \"type\": \"LOC\"}]}"}
+{"idx": 8792, "raw": "{\"entities\": [{\"text\": \"आगरा\", \"type\": \"LOC\"}, {\"text\": \"जयपुर\", \"type\": \"LOC\"}, {\"text\": \"अजमेर\", \"type\": \"LOC\"}, {\"text\": \"दिल्ली\", \"type\": \"LOC\"}]}"}
+{"idx": 8887, "raw": "{\"entities\": []}"}
+{"idx": 8993, "raw": "{\"entities\": []}"}
+{"idx": 9004, "raw": "{\"entities\": [{\"text\": \"लंदन\", \"type\": \"LOC\"}]}"}
+{"idx": 9048, "raw": "{\"entities\": [{\"text\": \"बंजारा हिल्स पुलिस थाना परिधि\", \"type\": \"LOC\"}]}"}
+{"idx": 9085, "raw": "{\"entities\": []}"}
+{"idx": 9091, "raw": "{\"entities\": [{\"text\": \"परमेश्वर\", \"type\": \"PER\"}]}"}
+{"idx": 9115, "raw": "{\"entities\": [{\"text\": \"सिनामिका\", \"type\": \"LOC\"}]}"}
+{"idx": 9186, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}, {\"text\": \"बंग्लादेश\", \"type\": \"LOC\"}]}"}
+{"idx": 9196, "raw": "{\"entities\": [{\"text\": \"पेटीएम\", \"type\": \"ORG\"}]}"}
+{"idx": 9249, "raw": "{\"entities\": []}"}
+{"idx": 9255, "raw": "{\"entities\": []}"}
+{"idx": 9335, "raw": "{\"entities\": [{\"text\": \"कांग्रेस\", \"type\": \"ORG\"}, {\"text\": \"सुशील कुमार शिंदे\", \"type\": \"PER\"}, {\"text\": \"उज्ज्वला\", \"type\": \"PER\"}, {\"text\": \"प्रणति शिंदे\", \"type\": \"PER\"}]}"}
+{"idx": 9354, "raw": "{\"entities\": [{\"text\": \"पियर्सन\", \"type\": \"PER\"}]}"}
+{"idx": 9440, "raw": "{\"entities\": [{\"text\": \"शिविंदर\", \"type\": \"PER\"}]}"}
+{"idx": 9446, "raw": "{\"entities\": [{\"text\": \"मुकेश अंबानी\", \"type\": \"PER\"}]}"}
+{"idx": 9489, "raw": "{\"entities\": [{\"text\": \"हरियाणा\", \"type\": \"LOC\"}, {\"text\": \"नारनौल\", \"type\": \"LOC\"}, {\"text\": \"राजस्थान\", \"type\": \"LOC\"}]}"}
+{"idx": 9609, "raw": "{\"entities\": [{\"text\": \"शाऊल\", \"type\": \"PER\"}]}"}
+{"idx": 9692, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 9695, "raw": "{\"entities\": [{\"text\": \"डॆडलस\", \"type\": \"PER\"}]}"}
+{"idx": 9703, "raw": "{\"entities\": []}"}
+{"idx": 9717, "raw": "{\"entities\": [{\"text\": \"सुजीत कुमार दुबे\", \"type\": \"PER\"}]}"}
+{"idx": 9756, "raw": "{\"entities\": [{\"text\": \"गुरुकुल\", \"type\": \"ORG\"}]}"}
+{"idx": 9847, "raw": "{\"entities\": [{\"text\": \"फ्रांस\", \"type\": \"LOC\"}]}"}
+{"idx": 9954, "raw": "{\"entities\": [{\"text\": \"उत्तराखंड\", \"type\": \"LOC\"}, {\"text\": \"नगालैंड\", \"type\": \"LOC\"}, {\"text\": \"मणिपुर\", \"type\": \"LOC\"}]}"}
+{"idx": 9978, "raw": "{\"entities\": []}"}
+{"idx": 10071, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 10110, "raw": "{\"entities\": [{\"text\": \"खगरागढ़\", \"type\": \"LOC\"}]}"}
+{"idx": 10144, "raw": "{\"entities\": []}"}
+{"idx": 10236, "raw": "{\"entities\": [{\"text\": \"मिशेल\", \"type\": \"PER\"}]}"}
+{"idx": 10305, "raw": "{\"entities\": [{\"text\": \"टोक्यो\", \"type\": \"LOC\"}]}"}
+{"idx": 10513, "raw": "{\"entities\": [{\"text\": \"रेणुका शहाणे\", \"type\": \"PER\"}, {\"text\": \"आशुतोष गोवारिकर\", \"type\": \"PER\"}]}"}
+{"idx": 10544, "raw": "{\"entities\": [{\"text\": \"कलकत्ता\", \"type\": \"LOC\"}]}"}
+{"idx": 10564, "raw": "{\"entities\": [{\"text\": \"हैदराबाद\", \"type\": \"LOC\"}]}"}
+{"idx": 10610, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 10636, "raw": "{\"entities\": [{\"text\": \"जहांगीरपुरी\", \"type\": \"LOC\"}]}"}
+{"idx": 10677, "raw": "{\"entities\": []}"}
+{"idx": 10678, "raw": "{\"entities\": [{\"text\": \"भारती फाउंडेशन\", \"type\": \"ORG\"}]}"}
+{"idx": 10691, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 10736, "raw": "{\"entities\": [{\"text\": \"राजीव गॉबा\", \"type\": \"PER\"}]}"}
+{"idx": 10740, "raw": "{\"entities\": [{\"text\": \"एसटीक्यूसी\", \"type\": \"ORG\"}]}"}
+{"idx": 10741, "raw": "{\"entities\": [{\"text\": \"कांग्रेस\", \"type\": \"ORG\"}]}"}
+{"idx": 10744, "raw": "{\"entities\": [{\"text\": \"मैरी\", \"type\": \"PER\"}]}"}
+{"idx": 10767, "raw": "{\"entities\": [{\"text\": \"हर्षवर्धन\", \"type\": \"PER\"}]}"}
+{"idx": 10845, "raw": "{\"entities\": [{\"text\": \"पुना\", \"type\": \"LOC\"}, {\"text\": \"बम्बई\", \"type\": \"LOC\"}, {\"text\": \"अहमदनगर\", \"type\": \"LOC\"}, {\"text\": \"गिस्वां\", \"type\": \"LOC\"}]}"}
+{"idx": 10855, "raw": "{\"entities\": []}"}
+{"idx": 10940, "raw": "{\"entities\": []}"}
+{"idx": 10953, "raw": "{\"entities\": [{\"text\": \"फरहान अख्तर\", \"type\": \"PER\"}]}"}
+{"idx": 10989, "raw": "{\"entities\": [{\"text\": \"नील नितिन मुकेश\", \"type\": \"PER\"}, {\"text\": \"चंकी पांडेय\", \"type\": \"PER\"}, {\"text\": \"महेश मांजरेकर\", \"type\": \"PER\"}, {\"text\": \"जैकी श्रॉफ\", \"type\": \"PER\"}]}"}
+{"idx": 11012, "raw": "{\"entities\": [{\"text\": \"जुइलियार्ड स्कूल\", \"type\": \"ORG\"}]}"}
+{"idx": 11025, "raw": "{\"entities\": [{\"text\": \"जम्मू - कश्मीर उच्च न्यायालय\", \"type\": \"ORG\"}]}"}
+{"idx": 11061, "raw": "{\"entities\": [{\"text\": \"उच्चतम न्यायालय\", \"type\": \"ORG\"}]}"}
+{"idx": 11082, "raw": "{\"entities\": []}"}
+{"idx": 11162, "raw": "{\"entities\": [{\"text\": \"तरूण सीम\", \"type\": \"PER\"}, {\"text\": \"आईएसएस\", \"type\": \"ORG\"}, {\"text\": \"चंद्राकर भारती\", \"type\": \"PER\"}, {\"text\": \"स्वास्थ्य\", \"type\": \"ORG\"}, {\"text\": \"सर्वग्य श्रीवास्तव\", \"type\": \"PER\"}, {\"text\": \"अश्विनी कुमार\", \"type\": \"PER\"}, {\"text\": \"पीडब्ल्यूडी\", \"type\": \"ORG\"}]}"}
+{"idx": 11164, "raw": "{\"entities\": [{\"text\": \"एल्कली एंड एसिड सोइल\", \"type\": \"ORG\"}]}"}
+{"idx": 11277, "raw": "{\"entities\": [{\"text\": \"ओआरकॉम\", \"type\": \"ORG\"}]}"}
+{"idx": 11280, "raw": "{\"entities\": []}"}
+{"idx": 11350, "raw": "{\"entities\": [{\"text\": \"विजयंता आर्य\", \"type\": \"PER\"}]}"}
+{"idx": 11448, "raw": "{\"entities\": [{\"text\": \"लॉस एंजिल्स\", \"type\": \"LOC\"}]}"}
+{"idx": 11470, "raw": "{\"entities\": [{\"text\": \"तापसी\", \"type\": \"PER\"}]}"}
+{"idx": 11506, "raw": "{\"entities\": []}"}
+{"idx": 11595, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 11613, "raw": "{\"entities\": []}"}
+{"idx": 11678, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 11681, "raw": "{\"entities\": []}"}
+{"idx": 11696, "raw": "{\"entities\": [{\"text\": \"झारखंड\", \"type\": \"LOC\"}]}"}
+{"idx": 11718, "raw": "{\"entities\": [{\"text\": \"बीरभूम\", \"type\": \"LOC\"}]}"}
+{"idx": 11819, "raw": "{\"entities\": []}"}
+{"idx": 11828, "raw": "{\"entities\": [{\"text\": \"अफ़ताब अहमद\", \"type\": \"PER\"}]}"}
+{"idx": 11880, "raw": "{\"entities\": [{\"text\": \"सोनिया गाँधी\", \"type\": \"PER\"}, {\"text\": \"अहमद पटेल\", \"type\": \"PER\"}]}"}
+{"idx": 11941, "raw": "{\"entities\": [{\"text\": \"पाकिस्तान\", \"type\": \"LOC\"}, {\"text\": \"बांग्लादेश\", \"type\": \"LOC\"}, {\"text\": \"अफगानिस्तान\", \"type\": \"LOC\"}]}"}
+{"idx": 11972, "raw": "{\"entities\": [{\"text\": \"कश्मीर\", \"type\": \"LOC\"}]}"}
+{"idx": 12028, "raw": "{\"entities\": [{\"text\": \"शरद और अजीत पवार\", \"type\": \"PER\"}, {\"text\": \"छगन भुजबल\", \"type\": \"PER\"}, {\"text\": \"प्रफुल्ल पटेल\", \"type\": \"PER\"}]}"}
+{"idx": 12076, "raw": "{\"entities\": [{\"text\": \"Santa María del Salvador\", \"type\": \"LOC\"}]}"}
+{"idx": 12080, "raw": "{\"entities\": []}"}
+{"idx": 12268, "raw": "{\"entities\": [{\"text\": \"सुबोध गुप्ता\", \"type\": \"PER\"}]}"}
+{"idx": 12396, "raw": "{\"entities\": []}"}
+{"idx": 12439, "raw": "{\"entities\": []}"}
+{"idx": 12463, "raw": "{\"entities\": [{\"text\": \"पाकिस्तान क्रिकेट बोर्ड\", \"type\": \"ORG\"}]}"}
+{"idx": 12510, "raw": "{\"entities\": [{\"text\": \"वॉरेन\", \"type\": \"PER\"}]}"}
+{"idx": 12589, "raw": "{\"entities\": [{\"text\": \"न्यूयॉर्क\", \"type\": \"LOC\"}, {\"text\": \"सिंगापुर\", \"type\": \"LOC\"}, {\"text\": \"दक्कर\", \"type\": \"LOC\"}, {\"text\": \"बेलफास्ट\", \"type\": \"LOC\"}]}"}
+{"idx": 12603, "raw": "{\"entities\": [{\"text\": \"राजस्थान रॉयल्स\", \"type\": \"ORG\"}]}"}
+{"idx": 12665, "raw": "{\"entities\": [{\"text\": \"जेजेएम\", \"type\": \"ORG\"}]}"}
+{"idx": 12675, "raw": "{\"entities\": [{\"text\": \"सुप्रीम कोर्ट\", \"type\": \"ORG\"}]}"}
+{"idx": 12687, "raw": "{\"entities\": [{\"text\": \"ओटीआरओ\", \"type\": \"ORG\"}]}"}
+{"idx": 12706, "raw": "{\"entities\": []}"}
+{"idx": 12740, "raw": "{\"entities\": [{\"text\": \"लीसा रे\", \"type\": \"PER\"}]}"}
+{"idx": 12805, "raw": "{\"entities\": [{\"text\": \"बंबई\", \"type\": \"LOC\"}]}"}
+{"idx": 12843, "raw": "{\"entities\": [{\"text\": \"जवान्नाथ\", \"type\": \"PER\"}]}"}
+{"idx": 12876, "raw": "{\"entities\": [{\"text\": \"उत्तर प्रदेश\", \"type\": \"LOC\"}, {\"text\": \"बिहार\", \"type\": \"LOC\"}, {\"text\": \"पश्चिम बंगाल\", \"type\": \"LOC\"}]}"}
+{"idx": 12919, "raw": "{\"entities\": [{\"text\": \"वड़ोदरा\", \"type\": \"LOC\"}]}"}
+{"idx": 12950, "raw": "{\"entities\": [{\"text\": \"भारत\", \"type\": \"LOC\"}]}"}
+{"idx": 12990, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 13061, "raw": "{\"entities\": [{\"text\": \"अभय देओल\", \"type\": \"PER\"}]}"}
+{"idx": 13077, "raw": "{\"entities\": [{\"text\": \"ह्यूम\", \"type\": \"PER\"}]}"}
+{"idx": 13114, "raw": "{\"entities\": [{\"text\": \"अक्षय\", \"type\": \"PER\"}]}"}
+{"idx": 13127, "raw": "{\"entities\": [{\"text\": \"केरल\", \"type\": \"LOC\"}]}"}
+{"idx": 13274, "raw": "{\"entities\": [{\"text\": \"इसरो\", \"type\": \"ORG\"}]}"}
+{"idx": 13299, "raw": "{\"entities\": [{\"text\": \"संयुक्त अरब अमीरात\", \"type\": \"LOC\"}]}"}
+{"idx": 13328, "raw": "{\"entities\": [{\"text\": \"जर्सी\", \"type\": \"ORG\"}]}"}
+{"idx": 13358, "raw": "{\"entities\": [{\"text\": \"नरेंद्र मोदी\", \"type\": \"PER\"}]}"}
+{"idx": 13418, "raw": "{\"entities\": []}"}

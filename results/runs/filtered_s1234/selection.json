@@ -1,0 +1,76 @@
+{
+ "chosen": {
+  "checkpoint": "checkpoint-900",
+  "val_f1": 0.7699,
+  "val_invalid": 0,
+  "val_f1_PER": 0.8526,
+  "val_f1_ORG": 0.6328,
+  "val_f1_LOC": 0.8131
+ },
+ "all": [
+  {
+   "checkpoint": "checkpoint-150",
+   "val_f1": 0.0,
+   "val_invalid": 0,
+   "val_f1_PER": 0.0,
+   "val_f1_ORG": 0.0,
+   "val_f1_LOC": 0.0
+  },
+  {
+   "checkpoint": "checkpoint-300",
+   "val_f1": 0.0,
+   "val_invalid": 0,
+   "val_f1_PER": 0.0,
+   "val_f1_ORG": 0.0,
+   "val_f1_LOC": 0.0
+  },
+  {
+   "checkpoint": "checkpoint-450",
+   "val_f1": 0.6075,
+   "val_invalid": 0,
+   "val_f1_PER": 0.7212,
+   "val_f1_ORG": 0.3629,
+   "val_f1_LOC": 0.679
+  },
+  {
+   "checkpoint": "checkpoint-600",
+   "val_f1": 0.7418,
+   "val_invalid": 1,
+   "val_f1_PER": 0.8464,
+   "val_f1_ORG": 0.5621,
+   "val_f1_LOC": 0.7835
+  },
+  {
+   "checkpoint": "checkpoint-750",
+   "val_f1": 0.7606,
+   "val_invalid": 1,
+   "val_f1_PER": 0.8541,
+   "val_f1_ORG": 0.6128,
+   "val_f1_LOC": 0.805
+  },
+  {
+   "checkpoint": "checkpoint-900",
+   "val_f1": 0.7699,
+   "val_invalid": 0,
+   "val_f1_PER": 0.8526,
+   "val_f1_ORG": 0.6328,
+   "val_f1_LOC": 0.8131
+  },
+  {
+   "checkpoint": "checkpoint-933",
+   "val_f1": 0.7699,
+   "val_invalid": 0,
+   "val_f1_PER": 0.8526,
+   "val_f1_ORG": 0.6328,
+   "val_f1_LOC": 0.8131
+  },
+  {
+   "checkpoint": "final",
+   "val_f1": 0.7699,
+   "val_invalid": 0,
+   "val_f1_PER": 0.8526,
+   "val_f1_ORG": 0.6328,
+   "val_f1_LOC": 0.8131
+  }
+ ]
+}

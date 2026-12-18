@@ -1,0 +1,60 @@
+{
+ "system": "ft_filtered_s42",
+ "sentences": 867,
+ "sentences_with_errors": 388,
+ "errors_total": 739,
+ "by_category": {
+  "type_confusion": 38,
+  "boundary": 150,
+  "boundary_type": 41,
+  "not_in_sentence": 29,
+  "spurious": 276,
+  "missed": 161,
+  "invalid_output": 44
+ },
+ "by_category_and_type": {
+  "type_confusion": {
+   "PER": 12,
+   "ORG": 13,
+   "LOC": 13
+  },
+  "boundary": {
+   "PER": 70,
+   "ORG": 36,
+   "LOC": 44
+  },
+  "boundary_type": {
+   "PER": 9,
+   "ORG": 18,
+   "LOC": 14
+  },
+  "not_in_sentence": {
+   "PER": 9,
+   "ORG": 10,
+   "LOC": 10
+  },
+  "spurious": {
+   "PER": 59,
+   "ORG": 124,
+   "LOC": 93
+  },
+  "missed": {
+   "PER": 43,
+   "ORG": 81,
+   "LOC": 37
+  },
+  "invalid_output": {
+   "PER": 40,
+   "ORG": 1,
+   "LOC": 3
+  }
+ },
+ "type_confusions": {
+  "PER->ORG": 10,
+  "LOC->ORG": 7,
+  "ORG->LOC": 7,
+  "LOC->PER": 6,
+  "ORG->PER": 6,
+  "PER->LOC": 2
+ }
+}

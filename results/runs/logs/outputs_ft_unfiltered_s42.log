@@ -1,0 +1,26 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797603969.627152    1040 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+downloading https://huggingface.co/datasets/ai4bharat/naamapadam/resolve/main/data/hi_IndicNER_v1.0.zip
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/unfiltered_s42/best",
+ "split": "test",
+ "n_rows": 867,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 226.2,
+ "prompt_tokens_total": 108029,
+ "generated_tokens_total": 33876,
+ "avg_tokens_per_sentence": 28.91,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 2 (0.2%)  | lenient invalid: 2
+           PER  P=0.7649  R=0.7658  F1=0.7653
+           ORG  P=0.6233  R=0.7124  F1=0.6649
+           LOC  P=0.7670  R=0.7883  F1=0.7775
+ overall_micro  P=0.7235  R=0.7584  F1=0.7406
