@@ -45,3 +45,50 @@ Every choice, why it was made, and the evidence file. Numbers come from `results
 - Note: Qwen3-1.7B's card says 1.7B but its safetensors metadata totals 2.03B; it would still qualify under the
   "as stated on the card" rule, but this is the kind of trap the rule is about.
 - Excluded on size: Gemma-2-2B (2.6B), Sarvam-1 (2B, not < 2B).
+
+## Label errors in the machine-made train split (src/noise_rules.py, results/cleaning_report.md)
+Measured target convention first, on the human-labelled test split: titles sit outside PER spans
+(0.5% of test PER spans start with a title vs 2.9% in train; 16% of test PER spans are directly preceded
+by an O-tagged title), and entities almost never start/end with a postposition or punctuation (0.4% test vs 1.6% train).
+
+Error kinds found by reading rows, each with a detector built on a corpus lexicon (token entity-rate, span type
+distribution over all ~980k train rows minus test overlap):
+| Kind | Example (train row) | Handling |
+|---|---|---|
+| Missed entity (alignment dropped it) | 456618: "भाजपा" tagged O ("... खमगांव से भाजपा के विधायक") | DROP if a token that is inside an entity >= 85% of the time (n >= 50) is O |
+| Spurious entity (pronoun / common noun) | 791805: "उन्होंने" = PER; 351924: "मेरा" = ORG | DROP if a single-token entity is an entity <= 5% of the time (n >= 50) |
+| Runaway span (alignment ran into the clause) | 892753: "वाणिज्य एवं उद्योग मंत्रालय ने निर्यात ऋण गारंटी निगम" = ORG | DROP if a verb/aux/case marker sits inside a span |
+| Merged names | "मोहम्मद अब्बास , मोहम्मद रिजवान" = one PER | DROP if और/तथा/एवं/, inside a PER span |
+| Type error | 919878: "हरियाणा" = ORG; "बीजेपी" = PER | DROP if type disagrees with a >= 90% corpus majority (n >= 20) |
+| Postposition / punctuation in span | 802070: "... मंत्रालय द्वारा" = ORG | FIX: trim edge function words |
+| Title inside PER | 390718: "जस्टिस अशोक भूषण" = PER | FIX: trim leading titles (test convention) |
+| Function word / title as entity | 557148: "ने" = ORG; 816482: "राष्ट्रपति" = PER | FIX: remove the entity |
+| Malformed BIO | 131690: "मुलायम सिंह के बेटे और उत्तर" PER, I- after O | DROP (repaired rows were still garbage) |
+
+Validation of the rules: read 6 random flagged rows per rule (results/cleaning_report.md). Every DROP rule's
+sample was 6/6 real errors after revision. Two first-version choices failed and were changed:
+- relabelling type conflicts to the majority type also "fixed" correct context-dependent types
+  ("हसन, कर्नाटक" is a LOC, majority says PER) -> changed to DROP;
+- repairing malformed BIO left garbage spans -> changed to DROP.
+- A first length rule (3-60 tokens) was dropped: test has 1-2 token rows (2%) and >60 token rows (1.4%).
+
+Funnel (train, rules in order, first failure counts): 985,787 -> test overlap -5,513 -> latin-heavy -798 ->
+duplicates -48,877 -> malformed BIO -3,773 -> runaway/merged spans -16,399 -> spurious -11,211 ->
+missed -95,175 -> type conflict -10,856 = **793,185 clean rows (80.5%)**. Fixes on kept rows: edge trim 25,527,
+title-only removed 2,075, function-word entity removed 525, NFC 678.
+
+## How many rows: 15,000
+- One epoch over 15k examples is ~2.5M tokens (prompt ~125 + answer ~38 Gemma tokens each), which fits a T4 run
+  of about an hour in fp32, so the filtered run and the ablation run fit side by side on Kaggle's 2xT4 in one session.
+- The task is narrow (3 types, fixed JSON format); we expect diminishing returns well before 100k rows, and every
+  extra noisy row adds noise. Testing 5k / 15k / 50k is listed as next work.
+- Sampling: uniform random (seed 42) from the 793k clean rows; no stratification, so the type mix stays natural.
+
+## Ablation set
+- `train_unfiltered.jsonl`: 15k rows, same sampler and seed, drawn from all train rows minus test overlap,
+  original labels. Only the cleaning differs. Leakage removal is a rule, not a variable, so both sets have it.
+
+## Validation for checkpoint selection
+- `val_select.jsonl`: 300 validation rows with test overlap removed (463 val rows excluded) that pass the same
+  rules, labels repaired the same way. Val labels are machine-made, so selection is noisy; this is a limitation.
+- Leakage check (src/leakage_check.py): 0 exact and 0 near-duplicate test matches in all three sets.

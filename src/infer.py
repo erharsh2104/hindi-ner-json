@@ -24,6 +24,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from bio import entities_from_bio
 from common import load_split, sentence_of
 from prompt import build_messages
 from scorer import predictions_from_raw, score_raw
@@ -77,6 +78,9 @@ def main() -> None:
     ap.add_argument("--adapter", default=None, help="LoRA adapter repo id or local dir")
     ap.add_argument("--split", default="test", choices=["test", "validation"])
     ap.add_argument("--ids", default=None, help="json list of row ids to keep (validation subset)")
+    ap.add_argument("--data", default=None,
+                    help="jsonl with source_row/tokens/ner_tags (e.g. data/processed/val_select.jsonl); "
+                         "overrides --split/--ids and is scored against its own labels")
     ap.add_argument("--shots", type=int, default=0)
     ap.add_argument("--dtype", default="fp32", choices=list(DTYPES))
     ap.add_argument("--batch-size", type=int, default=32)
@@ -84,13 +88,18 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    rows = load_split(a.split)
-    ids = None
-    if a.ids:
-        keep = set(json.loads(Path(a.ids).read_text()))
-        rows = [r for r in rows if r[0] in keep]
-        ids = [r[0] for r in rows]
+    if a.data:
+        with open(a.data, encoding="utf-8") as f:
+            recs = [json.loads(line) for line in f if line.strip()]
+        rows = [(r["source_row"], r["tokens"], r["ner_tags"]) for r in recs]
+        a.split = Path(a.data).stem
+    else:
+        rows = load_split(a.split)
+        if a.ids:
+            keep = set(json.loads(Path(a.ids).read_text()))
+            rows = [r for r in rows if r[0] in keep]
     sentences = [sentence_of(t) for _, t, _ in rows]
+    gold = (sentences, [entities_from_bio(t, g) for _, t, g in rows])
 
     tok, model = load_model(a.model, a.adapter, a.dtype)
     raws, secs, n_in, n_out = generate_all(tok, model, sentences, a.shots, a.batch_size, a.max_new_tokens)
@@ -104,7 +113,7 @@ def main() -> None:
         for p in predictions_from_raw(raws):
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
 
-    scores = score_raw(raws, split=a.split, ids=ids)
+    scores = score_raw(raws, gold=gold)
     (out / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=1), encoding="utf-8")
     sent_tokens = [len(tok(s, add_special_tokens=False)["input_ids"]) for s in sentences]
     meta = {

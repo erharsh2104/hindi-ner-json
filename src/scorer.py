@@ -170,9 +170,13 @@ def gold_test() -> tuple[list[str], list[list[dict]]]:
     return gold_for("test")
 
 
-def score_raw(raw_outputs: list[str], split: str = "test", ids: list[int] | None = None) -> dict:
-    """Score raw model outputs (one per row, in split order) under strict and lenient parsing."""
-    sents, golds = gold_for(split, ids)
+def score_raw(raw_outputs: list[str], split: str = "test", ids: list[int] | None = None,
+              gold: tuple[list[str], list[list[dict]]] | None = None) -> dict:
+    """Score raw model outputs (one per row, in order) under strict and lenient parsing.
+
+    Gold comes from `gold` = (sentences, entity lists) if given, else from the split (optionally subset by ids).
+    """
+    sents, golds = gold if gold is not None else gold_for(split, ids)
     assert len(raw_outputs) == len(golds), f"expected {len(golds)} outputs, got {len(raw_outputs)}"
     result = {}
     for mode in ("strict", "lenient"):

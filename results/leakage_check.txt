@@ -1,0 +1,4 @@
+{"file": "data/processed/train_filtered.jsonl", "rows": 15000, "exact_test_matches": 0, "broad_near_dups": 0, "strict_near_dups": 0}
+{"file": "data/processed/train_unfiltered.jsonl", "rows": 15000, "exact_test_matches": 0, "broad_near_dups": 0, "strict_near_dups": 0}
+{"file": "data/processed/val_select.jsonl", "rows": 300, "exact_test_matches": 0, "broad_near_dups": 0, "strict_near_dups": 0}
+OK: no exact or near-duplicate test sentences
