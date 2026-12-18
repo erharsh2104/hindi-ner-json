@@ -5,9 +5,13 @@ MATCHING RULES (stated once, used for every number in the report)
    - strict : the whole output, stripped of surrounding whitespace, must parse with json.loads
               into an object whose only key is "entities", holding a list of objects whose keys
               are exactly {"text", "type"}, with text a non-empty string and type in PER/ORG/LOC.
-   - lenient: same schema check, but we first drop ``` fences and take the first balanced {...}.
+   - lenient ("salvage"): drop ``` fences, take the first balanced {...}, and require only an object
+              with an "entities" list. Inside it, items that are not {"text": non-empty str, "type": PER/ORG/LOC}
+              (e.g. type "DATE") are DROPPED instead of invalidating the whole output; extra keys are ignored.
+              This gives the base model its best fair reading; it is reported next to strict.
    An output that fails the check is INVALID. It counts as predicting no entities, so every gold
-   entity in that sentence becomes a false negative. The invalid share is reported separately.
+   entity in that sentence becomes a false negative. The invalid share is reported separately,
+   together with the reason (fenced, not JSON, wrong schema, unknown type).
 2. Normalisation of entity text, applied to gold and prediction alike:
    Unicode NFC, zero-width characters removed, whitespace collapsed, punctuation stripped from both ends.
    Nothing else (no case-folding of Devanagari, no transliteration, no fuzzy matching).
@@ -78,6 +82,14 @@ def _first_object(s: str) -> str | None:
     return None
 
 
+def _salvage(obj) -> list[dict] | None:
+    if not isinstance(obj, dict) or not isinstance(obj.get("entities"), list):
+        return None
+    return [{"text": e["text"], "type": e["type"]} for e in obj["entities"]
+            if isinstance(e, dict) and isinstance(e.get("text"), str) and e["text"].strip()
+            and e.get("type") in TYPES]
+
+
 def parse_output(raw: str, mode: str = "strict") -> list[dict] | None:
     """Entities list if the output is valid under `mode`, else None."""
     text = raw.strip()
@@ -88,7 +100,24 @@ def parse_output(raw: str, mode: str = "strict") -> list[dict] | None:
         obj = json.loads(text)
     except (json.JSONDecodeError, TypeError):
         return None
-    return _check_schema(obj)
+    return _check_schema(obj) if mode == "strict" else _salvage(obj)
+
+
+def invalid_reason(raw: str) -> str | None:
+    """Why an output fails STRICT parsing (None if it is valid)."""
+    if parse_output(raw, "strict") is not None:
+        return None
+    text = raw.strip()
+    if text.startswith("```"):
+        return "fenced"
+    try:
+        obj = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        return "not_json"
+    if (isinstance(obj, dict) and isinstance(obj.get("entities"), list)
+            and any(isinstance(e, dict) and e.get("type") not in TYPES for e in obj["entities"])):
+        return "unknown_type"
+    return "wrong_schema"
 
 
 # --------------------------------------------------------------------------- matching
@@ -185,6 +214,8 @@ def score_raw(raw_outputs: list[str], split: str = "test", ids: list[int] | None
         n_invalid = sum(p is None for p in preds)
         result[mode] = {"invalid_outputs": n_invalid,
                         "invalid_share": round(n_invalid / len(preds), 4),
+                        **({"invalid_reasons": dict(collections.Counter(
+                            r for r in map(invalid_reason, raw_outputs) if r))} if mode == "strict" else {}),
                         "scores": aggregate(per),
                         "diagnostics": diagnostics(sents, golds, preds)}
     return result

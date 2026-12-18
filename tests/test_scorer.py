@@ -61,6 +61,22 @@ def test_parse_lenient_accepts_fence_and_trailing_text():
         [{"text": "a}b", "type": "PER"}]
 
 
+def test_parse_lenient_salvages_valid_items():
+    raw = '{"entities": [{"text": "अहमद पटेल", "type": "PER"}, {"text": "2017", "type": "DATE"}, {"text": ""}]}'
+    assert parse_output(raw) is None                                   # strict: whole output invalid
+    assert parse_output(raw, "lenient") == [{"text": "अहमद पटेल", "type": "PER"}]
+    assert parse_output('{"foo": []}', "lenient") is None              # no entities list at all
+
+
+def test_invalid_reasons():
+    from scorer import invalid_reason
+    assert invalid_reason('{"entities": []}') is None
+    assert invalid_reason('```json\n{"entities": []}\n```') == "fenced"
+    assert invalid_reason('{"entities": [{"text": "x", "type": "DATE"}]}') == "unknown_type"
+    assert invalid_reason('nope') == "not_json"
+    assert invalid_reason('{"ents": []}') == "wrong_schema"
+
+
 # ------------------------------------------------------------------ matching
 def _f1(golds, preds):
     return aggregate([sentence_counts(g, p) for g, p in zip(golds, preds)])["overall_micro"]
