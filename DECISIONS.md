@@ -41,7 +41,7 @@ Every choice, why it was made, and the evidence file. Numbers come from `results
 - Why: Hindi tokenizer efficiency is by far the best of the candidates: 1.26 tokens/word vs 2.58 (Llama-3.2-1B)
   and 4.46 (Qwen2.5-1.5B / Qwen3-1.7B). That is ~3.5x shorter sequences than Qwen, so faster training and inference
   on a T4, and more of each sentence per token of context.
-- Weights are loaded from the ungated mirror `unsloth/gemma-3-1b-it` (same file sizes, 1,999,811,208 bytes; hash check pending HF login).
+- Weights are loaded from the ungated mirror `unsloth/gemma-3-1b-it`: identical weights, model.safetensors sha256 3d4ef8d71c14db7e... on both repos.
 - Note: Qwen3-1.7B's card says 1.7B but its safetensors metadata totals 2.03B; it would still qualify under the
   "as stated on the card" rule, but this is the kind of trap the rule is about.
 - Excluded on size: Gemma-2-2B (2.6B), Sarvam-1 (2B, not < 2B).
@@ -92,3 +92,15 @@ title-only removed 2,075, function-word entity removed 525, NFC 678.
 - `val_select.jsonl`: 300 validation rows with test overlap removed (463 val rows excluded) that pass the same
   rules, labels repaired the same way. Val labels are machine-made, so selection is noisy; this is a limitation.
 - Leakage check (src/leakage_check.py): 0 exact and 0 near-duplicate test matches in all three sets.
+
+## Baseline (results/baseline_0shot, results/baseline_4shot; notebooks/01_baseline.ipynb, Kaggle T4, fp32, greedy)
+| Prompt | Strict invalid | Strict micro F1 (P / R) | Lenient invalid | Lenient micro F1 |
+|---|---|---|---|---|
+| 0-shot | 867 / 867 (all wrapped in ``` fences despite "no code fences") | 0.000 | 20 | 0.342 |
+| 4-shot | 139 (137 invented types such as DATE / MONEY / ADV, 2 not JSON) | **0.479** (0.463 / 0.496) | 2 | **0.504** |
+- Number to beat = the better baseline, 4-shot: strict 0.479, lenient 0.504. The fine-tuned model is prompted
+  zero-shot; giving the baseline 4 hand-checked examples makes the comparison harder for us, not easier.
+- Lenient ("salvage") parsing was added after seeing the outputs: strict scoring threw away whole outputs for one
+  DATE entity, which would under-state the base model. We report both; claims must hold under both.
+- ~12% of the base model's predicted entities are text that does not occur in the sentence (291 / 2,404 for 4-shot).
+- Inference time on T4 (fp32, batch 32 / 16): 358 s for 0-shot, 643 s for 4-shot (867 rows).
