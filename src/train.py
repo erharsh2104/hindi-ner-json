@@ -123,6 +123,7 @@ def main() -> None:
         logging_steps=10, eval_strategy="steps", eval_steps=a.save_steps,
         save_strategy="steps", save_steps=a.save_steps, save_only_model=True,
         report_to="none", remove_unused_columns=False, dataloader_num_workers=2,
+        label_names=["labels"],   # PeftModel hides the base signature; without this eval loss is silently skipped
     )
     trainer = Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=val_ds,
                       data_collator=Collator(tok.pad_token_id), callbacks=[NanGuard()])
