@@ -1,0 +1,17 @@
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "erharsh21/gemma-3-1b-it-hindi-ner-json-lora",
+ "split": "test",
+ "n_rows": 867,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 251.6,
+ "prompt_tokens_total": 108029,
+ "generated_tokens_total": 34280,
+ "avg_tokens_per_sentence": 28.91,
+ "torch": "2.11.0+cu130"
+}

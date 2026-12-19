@@ -1,0 +1,76 @@
+{
+ "chosen": {
+  "checkpoint": "checkpoint-900",
+  "val_f1": 0.7544,
+  "val_invalid": 1,
+  "val_f1_PER": 0.8542,
+  "val_f1_ORG": 0.6102,
+  "val_f1_LOC": 0.7861
+ },
+ "all": [
+  {
+   "checkpoint": "checkpoint-150",
+   "val_f1": 0.0,
+   "val_invalid": 0,
+   "val_f1_PER": 0.0,
+   "val_f1_ORG": 0.0,
+   "val_f1_LOC": 0.0
+  },
+  {
+   "checkpoint": "checkpoint-300",
+   "val_f1": 0.0,
+   "val_invalid": 0,
+   "val_f1_PER": 0.0,
+   "val_f1_ORG": 0.0,
+   "val_f1_LOC": 0.0
+  },
+  {
+   "checkpoint": "checkpoint-450",
+   "val_f1": 0.4483,
+   "val_invalid": 0,
+   "val_f1_PER": 0.5371,
+   "val_f1_ORG": 0.1801,
+   "val_f1_LOC": 0.5502
+  },
+  {
+   "checkpoint": "checkpoint-600",
+   "val_f1": 0.7258,
+   "val_invalid": 2,
+   "val_f1_PER": 0.8066,
+   "val_f1_ORG": 0.5906,
+   "val_f1_LOC": 0.7692
+  },
+  {
+   "checkpoint": "checkpoint-750",
+   "val_f1": 0.7415,
+   "val_invalid": 3,
+   "val_f1_PER": 0.8432,
+   "val_f1_ORG": 0.5797,
+   "val_f1_LOC": 0.7862
+  },
+  {
+   "checkpoint": "checkpoint-900",
+   "val_f1": 0.7544,
+   "val_invalid": 1,
+   "val_f1_PER": 0.8542,
+   "val_f1_ORG": 0.6102,
+   "val_f1_LOC": 0.7861
+  },
+  {
+   "checkpoint": "checkpoint-933",
+   "val_f1": 0.7544,
+   "val_invalid": 1,
+   "val_f1_PER": 0.8542,
+   "val_f1_ORG": 0.6102,
+   "val_f1_LOC": 0.7861
+  },
+  {
+   "checkpoint": "final",
+   "val_f1": 0.7544,
+   "val_invalid": 1,
+   "val_f1_PER": 0.8542,
+   "val_f1_ORG": 0.6102,
+   "val_f1_LOC": 0.7861
+  }
+ ]
+}

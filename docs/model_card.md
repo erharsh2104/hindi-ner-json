@@ -38,6 +38,7 @@ human-labelled test split. Code, report and every number: https://github.com/erh
 | **this adapter** (cleaned data, seed 42) | **0.5%** | **0.737** | **0.775** | **0.755** [0.729, 0.781] | 0.788 | 0.678 | 0.782 |
 | `runs/filtered_s1234` (same data, seed 1234) | 0.4% | 0.735 | 0.780 | 0.757 [0.735, 0.779] | 0.797 | 0.679 | 0.775 |
 | `runs/unfiltered_s42` (original noisy labels, ablation) | 0.2% | 0.724 | 0.758 | 0.741 [0.717, 0.764] | 0.765 | 0.665 | 0.777 |
+| `runs/filtered_s42_nogroup` (random batch order, post-hoc control) | 0.2% | 0.747 | 0.798 | 0.771 [0.749, 0.793] | 0.812 | 0.690 | 0.792 |
 
 Gain over the 4-shot base model: +0.276 F1, paired bootstrap 95% CI [+0.244, +0.307].
 Matching is an exact match on (normalised text, type) per sentence, with multiset counting of repeated mentions.
@@ -89,11 +90,13 @@ from the GitHub repo (it reads the test split, batches with left padding, decode
 | Method | LoRA r = 16, alpha = 32, dropout 0.05 on q/k/v/o/gate/up/down (13.0M trainable parameters) |
 | Loss | cross-entropy on the answer tokens only |
 | Schedule | 1 epoch (933 steps), AdamW, lr 2e-4, cosine, 3% warm-up, effective batch 16, max length 320 tokens |
-| Precision / hardware | fp32 on one NVIDIA T4 (Kaggle), gradient checkpointing, 77 min, peak 7.9 GB |
+| Precision / hardware | fp32 on one NVIDIA T4 (Kaggle), gradient checkpointing, 77 min, peak 8.05 GB |
 | Checkpoint | step 900 of 933, chosen by strict F1 on 300 validation rows with all test-overlapping rows removed (the test split was never used for selection) |
 
-Folders: the repository root is the main adapter. `runs/filtered_s1234` is a second seed and `runs/unfiltered_s42` is
-the ablation trained on the original labels.
+Folders: the repository root is the main adapter. `runs/filtered_s1234` is a second seed, and `runs/unfiltered_s42` is
+the ablation trained on the original labels. `runs/filtered_s42_nogroup` is a later control run: the main run with
+random instead of length-grouped batch order. It trained more smoothly and scored 0.771 test F1 (+0.016, 95% CI
+[-0.005, +0.037]). It is not the main adapter because it was run after the test scores were known.
 
 ## Limitations
 

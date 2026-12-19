@@ -1,0 +1,209 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797621851.574010     267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-150",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 116.8,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 11591,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 5 (1.7%)  | lenient invalid: 4
+           PER  P=0.7811  R=0.8093  F1=0.7949
+           ORG  P=0.4750  R=0.5108  F1=0.4922
+           LOC  P=0.6529  R=0.8144  F1=0.7248
+ overall_micro  P=0.6376  R=0.7143  F1=0.6738
+{'checkpoint': 'checkpoint-150', 'val_f1': 0.6738, 'val_invalid': 5, 'val_f1_PER': 0.7949, 'val_f1_ORG': 0.4922, 'val_f1_LOC': 0.7248}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797621987.814681     291 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-300",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 81.2,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 8947,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8177  R=0.8093  F1=0.8135
+           ORG  P=0.6788  R=0.5000  F1=0.5759
+           LOC  P=0.7685  R=0.8041  F1=0.7859
+ overall_micro  P=0.7632  R=0.7073  F1=0.7342
+{'checkpoint': 'checkpoint-300', 'val_f1': 0.7342, 'val_invalid': 0, 'val_f1_PER': 0.8135, 'val_f1_ORG': 0.5759, 'val_f1_LOC': 0.7859}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622089.128401     315 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-450",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 78.9,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9756,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8511  R=0.8247  F1=0.8377
+           ORG  P=0.6230  R=0.6129  F1=0.6179
+           LOC  P=0.7837  R=0.8402  F1=0.8109
+ overall_micro  P=0.7547  R=0.7613  F1=0.7580
+{'checkpoint': 'checkpoint-450', 'val_f1': 0.758, 'val_invalid': 0, 'val_f1_PER': 0.8377, 'val_f1_ORG': 0.6179, 'val_f1_LOC': 0.8109}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622188.107590     339 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-600",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 82.1,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9552,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8586  R=0.8454  F1=0.8519
+           ORG  P=0.6497  R=0.6183  F1=0.6336
+           LOC  P=0.8122  R=0.8247  F1=0.8184
+ overall_micro  P=0.7770  R=0.7648  F1=0.7709
+{'checkpoint': 'checkpoint-600', 'val_f1': 0.7709, 'val_invalid': 0, 'val_f1_PER': 0.8519, 'val_f1_ORG': 0.6336, 'val_f1_LOC': 0.8184}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622290.166935     363 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-750",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 81.3,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9875,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8490  R=0.8402  F1=0.8446
+           ORG  P=0.6103  R=0.6398  F1=0.6247
+           LOC  P=0.7941  R=0.8351  F1=0.8141
+ overall_micro  P=0.7513  R=0.7735  F1=0.7622
+{'checkpoint': 'checkpoint-750', 'val_f1': 0.7622, 'val_invalid': 0, 'val_f1_PER': 0.8446, 'val_f1_ORG': 0.6247, 'val_f1_LOC': 0.8141}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622391.495529     387 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-900",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 80.2,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9597,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8770  R=0.8454  F1=0.8609
+           ORG  P=0.6448  R=0.6344  F1=0.6396
+           LOC  P=0.7990  R=0.8196  F1=0.8092
+ overall_micro  P=0.7750  R=0.7683  F1=0.7717
+{'checkpoint': 'checkpoint-900', 'val_f1': 0.7717, 'val_invalid': 0, 'val_f1_PER': 0.8609, 'val_f1_ORG': 0.6396, 'val_f1_LOC': 0.8092}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622491.860786     411 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/checkpoint-933",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 79.7,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9597,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8770  R=0.8454  F1=0.8609
+           ORG  P=0.6448  R=0.6344  F1=0.6396
+           LOC  P=0.7990  R=0.8196  F1=0.8092
+ overall_micro  P=0.7750  R=0.7683  F1=0.7717
+{'checkpoint': 'checkpoint-933', 'val_f1': 0.7717, 'val_invalid': 0, 'val_f1_PER': 0.8609, 'val_f1_ORG': 0.6396, 'val_f1_LOC': 0.8092}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797622590.816125     435 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "model": "unsloth/gemma-3-1b-it",
+ "adapter": "runs/filtered_s42_nogroup/final",
+ "split": "val_select",
+ "n_rows": 300,
+ "shots": 0,
+ "dtype": "fp32",
+ "batch_size": 32,
+ "max_new_tokens": 256,
+ "decoding": "greedy",
+ "gpu": "Tesla T4",
+ "inference_seconds": 80.2,
+ "prompt_tokens_total": 36667,
+ "generated_tokens_total": 9597,
+ "avg_tokens_per_sentence": 26.49,
+ "torch": "2.11.0+cu130"
+}
+invalid (strict): 0 (0.0%)  | lenient invalid: 0
+           PER  P=0.8770  R=0.8454  F1=0.8609
+           ORG  P=0.6448  R=0.6344  F1=0.6396
+           LOC  P=0.7990  R=0.8196  F1=0.8092
+ overall_micro  P=0.7750  R=0.7683  F1=0.7717
+{'checkpoint': 'final', 'val_f1': 0.7717, 'val_invalid': 0, 'val_f1_PER': 0.8609, 'val_f1_ORG': 0.6396, 'val_f1_LOC': 0.8092}
+chosen: {'checkpoint': 'checkpoint-900', 'val_f1': 0.7717, 'val_invalid': 0, 'val_f1_PER': 0.8609, 'val_f1_ORG': 0.6396, 'val_f1_LOC': 0.8092}

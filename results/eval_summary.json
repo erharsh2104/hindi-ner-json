@@ -428,6 +428,24 @@
     "ms_per_sentence": 291.8,
     "prompt_tokens_per_sentence": 124.6,
     "generated_tokens_per_sentence": 39.5
+   },
+   "training": {
+    "train_seconds": 4622.4,
+    "peak_gpu_mem_gb": 8.05,
+    "global_steps": 933,
+    "train_rows": 14914,
+    "train_tokens_total": 2319670,
+    "dtype": "fp32",
+    "gpu": "Tesla T4",
+    "seed": 42
+   },
+   "selected_checkpoint": {
+    "checkpoint": "checkpoint-900",
+    "val_f1": 0.7544,
+    "val_invalid": 1,
+    "val_f1_PER": 0.8542,
+    "val_f1_ORG": 0.6102,
+    "val_f1_LOC": 0.7861
    }
   },
   "ft_filtered_s1234": {
@@ -730,6 +748,184 @@
     "ms_per_sentence": 260.9,
     "prompt_tokens_per_sentence": 124.6,
     "generated_tokens_per_sentence": 39.1
+   },
+   "training": {
+    "train_seconds": 4914.3,
+    "peak_gpu_mem_gb": 8.27,
+    "global_steps": 926,
+    "train_rows": 14804,
+    "train_tokens_total": 2354487,
+    "dtype": "fp32",
+    "gpu": "Tesla T4",
+    "seed": 42
+   },
+   "selected_checkpoint": {
+    "checkpoint": "checkpoint-900",
+    "val_f1": 0.7524,
+    "val_invalid": 0,
+    "val_f1_PER": 0.8325,
+    "val_f1_ORG": 0.6045,
+    "val_f1_LOC": 0.8082
+   }
+  },
+  "ft_filtered_s42_nogroup": {
+   "label": "LoRA, cleaned data, seed 42, random batch order (control)",
+   "invalid_reasons": {
+    "not_json": 2
+   },
+   "strict": {
+    "invalid_outputs": 2,
+    "invalid_share": 0.0023,
+    "invalid_share_ci95": [
+     0.0,
+     0.0058
+    ],
+    "overall_micro": {
+     "precision": 0.7465,
+     "recall": 0.7983,
+     "f1": 0.7715,
+     "tp": 1540,
+     "fp": 523,
+     "fn": 389,
+     "f1_ci95": [
+      0.7489,
+      0.7932
+     ]
+    },
+    "macro_f1": 0.765,
+    "per_type": {
+     "PER": {
+      "precision": 0.8007,
+      "recall": 0.8241,
+      "f1": 0.8122,
+      "tp": 651,
+      "fp": 162,
+      "fn": 139,
+      "f1_ci95": [
+       0.7726,
+       0.8496
+      ]
+     },
+     "ORG": {
+      "precision": 0.6462,
+      "recall": 0.741,
+      "f1": 0.6903,
+      "tp": 389,
+      "fp": 213,
+      "fn": 136,
+      "f1_ci95": [
+       0.651,
+       0.7262
+      ]
+     },
+     "LOC": {
+      "precision": 0.7716,
+      "recall": 0.8143,
+      "f1": 0.7924,
+      "tp": 500,
+      "fp": 148,
+      "fn": 114,
+      "f1_ci95": [
+       0.7576,
+       0.8241
+      ]
+     }
+    },
+    "predicted_text_not_in_sentence": 52,
+    "predicted_entities": 2063,
+    "type_agnostic_f1": 0.7911
+   },
+   "lenient": {
+    "invalid_outputs": 2,
+    "invalid_share": 0.0023,
+    "invalid_share_ci95": [
+     0.0,
+     0.0058
+    ],
+    "overall_micro": {
+     "precision": 0.7465,
+     "recall": 0.7983,
+     "f1": 0.7715,
+     "tp": 1540,
+     "fp": 523,
+     "fn": 389,
+     "f1_ci95": [
+      0.7489,
+      0.7932
+     ]
+    },
+    "macro_f1": 0.765,
+    "per_type": {
+     "PER": {
+      "precision": 0.8007,
+      "recall": 0.8241,
+      "f1": 0.8122,
+      "tp": 651,
+      "fp": 162,
+      "fn": 139,
+      "f1_ci95": [
+       0.7726,
+       0.8496
+      ]
+     },
+     "ORG": {
+      "precision": 0.6462,
+      "recall": 0.741,
+      "f1": 0.6903,
+      "tp": 389,
+      "fp": 213,
+      "fn": 136,
+      "f1_ci95": [
+       0.651,
+       0.7262
+      ]
+     },
+     "LOC": {
+      "precision": 0.7716,
+      "recall": 0.8143,
+      "f1": 0.7924,
+      "tp": 500,
+      "fp": 148,
+      "fn": 114,
+      "f1_ci95": [
+       0.7576,
+       0.8241
+      ]
+     }
+    },
+    "predicted_text_not_in_sentence": 52,
+    "predicted_entities": 2063,
+    "type_agnostic_f1": 0.7911
+   },
+   "cost": {
+    "gpu": "Tesla T4",
+    "dtype": "fp32",
+    "batch_size": 32,
+    "inference_seconds": 242.4,
+    "prompt_tokens_total": 108029,
+    "generated_tokens_total": 34318,
+    "avg_tokens_per_sentence": 28.91,
+    "ms_per_sentence": 279.6,
+    "prompt_tokens_per_sentence": 124.6,
+    "generated_tokens_per_sentence": 39.6
+   },
+   "training": {
+    "train_seconds": 5680.9,
+    "peak_gpu_mem_gb": 6.11,
+    "global_steps": 933,
+    "train_rows": 14914,
+    "train_tokens_total": 2319670,
+    "dtype": "fp32",
+    "gpu": "Tesla T4",
+    "seed": 42
+   },
+   "selected_checkpoint": {
+    "checkpoint": "checkpoint-900",
+    "val_f1": 0.7717,
+    "val_invalid": 0,
+    "val_f1_PER": 0.8609,
+    "val_f1_ORG": 0.6396,
+    "val_f1_LOC": 0.8092
    }
   }
  },
@@ -837,6 +1033,27 @@
      0.0157
     ],
     "p_a_not_better": 0.5683
+   }
+  },
+  {
+   "a": "ft_filtered_s42_nogroup",
+   "b": "ft_filtered_s42",
+   "label": "Control: random vs length-grouped batch order",
+   "strict": {
+    "delta_f1": 0.0161,
+    "ci95": [
+     -0.0047,
+     0.0369
+    ],
+    "p_a_not_better": 0.0636
+   },
+   "lenient": {
+    "delta_f1": 0.0161,
+    "ci95": [
+     -0.0047,
+     0.0369
+    ],
+    "p_a_not_better": 0.0636
    }
   }
  ],

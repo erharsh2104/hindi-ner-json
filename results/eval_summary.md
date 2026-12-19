@@ -12,6 +12,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 | LoRA, cleaned data, seed 42 (main) | 4 (0.5%) | 0.737 | 0.775 | 0.755 [0.729, 0.781] | 0.788 | 0.678 | 0.782 |
 | LoRA, cleaned data, seed 1234 | 3 (0.4%) | 0.735 | 0.780 | 0.757 [0.735, 0.779] | 0.797 | 0.679 | 0.775 |
 | LoRA, uncleaned data, seed 42 (ablation) | 2 (0.2%) | 0.724 | 0.758 | 0.741 [0.717, 0.764] | 0.765 | 0.665 | 0.777 |
+| LoRA, cleaned data, seed 42, random batch order (control) | 2 (0.2%) | 0.747 | 0.798 | 0.771 [0.749, 0.793] | 0.812 | 0.690 | 0.792 |
 
 ## Lenient parsing
 
@@ -22,6 +23,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 | LoRA, cleaned data, seed 42 (main) | 4 (0.5%) | 0.737 | 0.775 | 0.755 [0.729, 0.781] | 0.788 | 0.678 | 0.782 |
 | LoRA, cleaned data, seed 1234 | 3 (0.4%) | 0.735 | 0.780 | 0.757 [0.735, 0.779] | 0.797 | 0.679 | 0.775 |
 | LoRA, uncleaned data, seed 42 (ablation) | 2 (0.2%) | 0.724 | 0.758 | 0.741 [0.717, 0.764] | 0.765 | 0.665 | 0.777 |
+| LoRA, cleaned data, seed 42, random batch order (control) | 2 (0.2%) | 0.747 | 0.798 | 0.771 [0.749, 0.793] | 0.812 | 0.690 | 0.792 |
 
 ## Per-type F1 with 95% CI (strict)
 
@@ -32,6 +34,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 | LoRA, cleaned data, seed 42 (main) | 0.788 [0.746, 0.831] | 0.678 [0.631, 0.721] | 0.782 [0.746, 0.815] |
 | LoRA, cleaned data, seed 1234 | 0.797 [0.762, 0.832] | 0.679 [0.636, 0.720] | 0.775 [0.739, 0.809] |
 | LoRA, uncleaned data, seed 42 (ablation) | 0.765 [0.725, 0.806] | 0.665 [0.624, 0.704] | 0.777 [0.742, 0.810] |
+| LoRA, cleaned data, seed 42, random batch order (control) | 0.812 [0.773, 0.850] | 0.690 [0.651, 0.726] | 0.792 [0.758, 0.824] |
 
 ## Paired comparisons (difference in micro F1, A minus B)
 
@@ -42,6 +45,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 | Ablation: cleaned vs uncleaned training data | +0.015 [-0.007, +0.036] | 0.0921 | +0.015 [-0.007, +0.036] | 0.0921 |
 | Ablation, second seed of the cleaned run | +0.016 [-0.001, +0.034] | 0.0292 | +0.016 [-0.001, +0.034] | 0.0292 |
 | Seed 42 vs seed 1234 (same data) | -0.002 [-0.020, +0.016] | 0.5683 | -0.002 [-0.020, +0.016] | 0.5683 |
+| Control: random vs length-grouped batch order | +0.016 [-0.005, +0.037] | 0.0636 | +0.016 [-0.005, +0.037] | 0.0636 |
 
 ## Seed variance (cleaned data, 2 seeds)
 
@@ -57,6 +61,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 | LoRA, cleaned data, seed 42 (main) | not_json 4 |
 | LoRA, cleaned data, seed 1234 | not_json 3 |
 | LoRA, uncleaned data, seed 42 (ablation) | not_json 2 |
+| LoRA, cleaned data, seed 42, random batch order (control) | not_json 2 |
 
 ## Cost (Kaggle T4, fp32, greedy decoding, 867 test sentences)
 
@@ -64,6 +69,7 @@ Strict = headline (whole output must be the exact JSON schema); lenient = fences
 |---|---|---|---|---|---|
 | Base model, 0-shot prompt | 358 | 413 | 125 | 62.9 | - |
 | Base model, 4-shot prompt | 643 | 741 | 759 | 48.3 | - |
-| LoRA, cleaned data, seed 42 (main) | 253 | 292 | 125 | 39.5 | - |
+| LoRA, cleaned data, seed 42 (main) | 253 | 292 | 125 | 39.5 | 77 min, 933 steps, peak 8.05 GB |
 | LoRA, cleaned data, seed 1234 | 254 | 293 | 125 | 39.3 | 77 min, 933 steps, peak 7.85 GB |
-| LoRA, uncleaned data, seed 42 (ablation) | 226 | 261 | 125 | 39.1 | - |
+| LoRA, uncleaned data, seed 42 (ablation) | 226 | 261 | 125 | 39.1 | 82 min, 926 steps, peak 8.27 GB |
+| LoRA, cleaned data, seed 42, random batch order (control) | 242 | 280 | 125 | 39.6 | 95 min, 933 steps, peak 6.11 GB |

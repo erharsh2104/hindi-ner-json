@@ -126,3 +126,13 @@ title-only removed 2,075, function-word entity removed 525, NFC 678.
   and fp32 matches the precision used for every inference run (baseline included).
 - After only 40 steps the adapter already gives 0 / 300 invalid JSON on validation (strict F1 0.446, P 0.585 / R 0.361);
   the base model needed 4 examples to get below 16% invalid.
+
+## Results (results/eval_summary.md; full report in README.md)
+- Main (cleaned, seed 42, checkpoint-900 chosen on validation): test strict F1 0.755 [0.729, 0.781], 0.5% invalid.
+  Gain over 4-shot baseline +0.276 [+0.244, +0.307]. Second seed 0.757. Uncleaned ablation 0.741 (+0.015 [-0.007, +0.036]).
+- Reproduction from the Hub adapter in a fresh Kaggle session (notebook 04): 867/867 identical raw outputs.
+- Length-grouped batches caused a 50-step oscillation (checkpoints 150/300 answered {"entities": []} for all
+  validation rows). Control with random order: smooth, val F1 0.772 vs 0.754, test 0.771 (+0.016 [-0.005, +0.037]),
+  23% slower. Kept the pre-planned main adapter (switching after seeing test would be selection on test);
+  the control is published as runs/filtered_s42_nogroup.
+- Final leakage check on the files downloaded back from the Hub dataset repo: 0 exact / 0 near-duplicate test matches.

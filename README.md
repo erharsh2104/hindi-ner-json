@@ -24,6 +24,7 @@ Test split, 867 human-labelled sentences. Strict parsing (the whole output must 
 | LoRA, cleaned data, seed 42 (**main**, published) | 4 (0.5%) | 0.737 | 0.775 | **0.755** [0.729, 0.781] | 0.788 | 0.678 | 0.782 |
 | LoRA, cleaned data, seed 1234 | 3 (0.4%) | 0.735 | 0.780 | **0.757** [0.735, 0.779] | 0.797 | 0.679 | 0.775 |
 | LoRA, uncleaned data, seed 42 (ablation) | 2 (0.2%) | 0.724 | 0.758 | **0.741** [0.717, 0.764] | 0.765 | 0.665 | 0.777 |
+| *Post-hoc control:* main run with random instead of length-grouped batch order | 2 (0.2%) | 0.747 | 0.798 | *0.771* [0.749, 0.793] | 0.812 | 0.690 | 0.792 |
 
 - **Gain over the baseline: +0.276 F1, 95% CI [+0.244, +0.307]** (paired bootstrap; in none of the 10,000 resamples
   is the fine-tuned model not better). Under lenient parsing, which gives the base model its best reading, the gain is
@@ -32,6 +33,12 @@ Test split, 867 human-labelled sentences. Strict parsing (the whole output must 
 - **Ablation (label cleaning, everything else fixed): +0.015 F1, CI [-0.007, +0.036]**. Small, in favour of
   cleaning for both seeds, but the interval includes zero: we do not claim that cleaning helped.
 - **Variance: two seeds give 0.755 and 0.757** (difference -0.002, CI [-0.020, +0.016]).
+- **Reproduced from the Hub:** loading the published adapter and running the test split gives the same 867 raw
+  outputs, character for character, and the same scores (section 5.6).
+- **A training-order problem we found and tested:** length-grouped batches made early training swing back and forth
+  (section 7). A control run with random order trained smoothly and scored +0.016 [-0.005, +0.037]. That is about as
+  large as the cleaning effect and also inside the noise. The published adapter is still the pre-planned main run;
+  the control adapter is published next to it.
 - **Cost:** 28.9 Gemma tokens per test sentence (125 with the instruction); 253 s for the whole test split on one
   T4 (0.29 s per sentence), 2.5x faster than the 4-shot baseline because the prompt is 6x shorter.
 
@@ -115,6 +122,8 @@ inside the row) and **report** with a strict one (>= 6 shared and >= 50% of the 
 sample 15k rows from ~1M; under-excluding would break the rules.
 The final sets were checked again against test: 0 exact and 0 near-duplicate matches in the training set, the
 ablation set and the validation set ([`results/leakage_check.txt`](results/leakage_check.txt), `src/leakage_check.py`).
+Before submission we downloaded the three published files back from the Hub and ran the same check on them, with the
+same result. Anyone can repeat this: `python src/leakage_check.py <downloaded jsonl files>`.
 
 ### 2.3 Label errors in the machine-made labels ([`results/cleaning_report.md`](results/cleaning_report.md), `src/noise_rules.py`)
 
@@ -210,24 +219,38 @@ Fix, without changing any hyper-parameter:
   and gradients as the model's built-in loss (max difference < 1e-5).
 - Gradient checkpointing.
 
-Peak memory dropped to 7.85 GB.
+Peak memory dropped to 7.9-8.3 GB (6.1 GB with random batch order).
 
-**Training and validation loss** (validation = the 300 selection rows; the logs are in the Hub repo's
-`trainer_state.json` files and [`results/runs/`](results/runs/)):
+**Training and validation loss** (validation = the 300 selection rows; full logs in [`results/runs/`](results/runs/)):
 
 | Step | 150 | 300 | 450 | 600 | 750 | 900 |
 |---|---|---|---|---|---|---|
-| eval loss, cleaned s42 | 0.570 | 0.525 | 0.217 | 0.100 | 0.091 | 0.089 |
+| eval loss, cleaned s42 (**main**) | 0.570 | 0.525 | 0.217 | 0.100 | 0.091 | 0.089 |
 | eval loss, cleaned s1234 | 1.008 | 0.370 | 0.164 | 0.102 | 0.089 | 0.088 |
 | eval loss, uncleaned s42 | 0.922 | 0.593 | 0.174 | 0.110 | 0.092 | 0.088 |
+| eval loss, cleaned s42, random order (control) | 0.130 | 0.108 | 0.100 | 0.090 | 0.086 | 0.085 |
+| val F1 (strict), cleaned s42 (**main**) | 0.000 | 0.000 | 0.448 | 0.726 | 0.742 | **0.754** |
 | val F1 (strict), cleaned s1234 | 0.000 | 0.000 | 0.608 | 0.742 | 0.761 | **0.770** |
+| val F1 (strict), uncleaned s42 | 0.000 | 0.000 | 0.445 | 0.644 | 0.738 | **0.752** |
+| val F1 (strict), random order (control) | 0.674 | 0.734 | 0.758 | 0.771 | 0.762 | **0.772** |
 
-All three runs selected **checkpoint-900** (it ties with the final step 933; ties go to the earlier one).
-The 0.000 at steps 150 and 300 is a training-order artefact explained in section 7.
+All four runs selected **checkpoint-900**. It ties with the final checkpoint (step 933, or 926 for the uncleaned run,
+whose long rows dropped more examples), and ties go to the earlier one. The 0.000 at steps 150 and 300 is a
+training-order artefact (section 7). Full logs: `results/runs/<run>/log_history.json`, `selection.json`,
+`run_config.json`, and `results/runs/logs/`.
 
-**GPU time** (Tesla T4): training 77 min per run (4,614 s measured for seed 1234; PENDING_NB04 for the other two);
-checkpoint selection ~10-12 min per run (8 validation passes, 561 s of generation measured, plus model loading);
-test inference 4.2 min per model. Smoke tests about 25 min and the baseline about 20 min of session time. Money spent: none (Kaggle free tier).
+**GPU time** (Tesla T4), training:
+
+| Run | Time | Peak memory |
+|---|---|---|
+| cleaned s42 (GPU 0) | 4,622 s = 77 min | 8.05 GB |
+| uncleaned s42 (GPU 1, in parallel) | 4,914 s = 82 min | 8.27 GB |
+| cleaned s1234 (GPU 0, after s42) | 4,614 s = 77 min | 7.85 GB |
+| control, random order (GPU 1) | 5,681 s = 95 min | 6.11 GB |
+
+Total training: 19,831 s = 5.5 GPU-hours. Each run also needed ~10-12 min of checkpoint selection (8 validation passes, ~560 s
+of generation plus model loading) and 4.2 min of test inference. The smoke tests took about 25 minutes of session time
+and the baseline about 20. Total for the project: about 7.5 T4 GPU-hours, all on Kaggle's free tier, so no money spent. Money spent: none (Kaggle free tier).
 
 ## 5. Evaluation
 
@@ -292,7 +315,11 @@ far larger than both the seed noise and the test-sampling noise.** Differences b
 
 ### 5.6 Reproduction from the published adapter
 
-PENDING_NB04
+`notebooks/04_reproduce_and_control.ipynb` cloned this repo in a fresh Kaggle session and downloaded the adapter
+from the Hub. It then ran `python src/infer.py --adapter erharsh21/gemma-3-1b-it-hindi-ner-json-lora` on the test
+split. All **867 of 867 raw outputs are identical** to the ones behind the reported numbers, and so is
+`predictions.jsonl`. The scores match to the last digit (micro F1 0.7554, 4 invalid), as do the generated tokens
+(34,280) and the inference time (251.6 s vs 253.0 s). Output: [`results/repro_from_hub/`](results/repro_from_hub/).
 
 ## 6. Error analysis
 
@@ -334,8 +361,20 @@ What we learned:
   so the loss jumped from ~0.05 to ~0.45 at the start of every block (steps 60, 110, 160, ...), and the
   gradient norm fell to ~0.03 at its end. Checkpoints are saved every 150 steps, which is always the end of a block,
   so the checkpoints at steps 150 and 300 answered `{"entities": []}` for every validation sentence (val F1 0.000).
-  The swings faded as the learning rate decayed, and all runs ended at the same eval loss (0.088), so the final models
-  look unaffected. A control run with random batch order measures this directly: PENDING_NB04.
+  The swings faded as the learning rate decayed.
+  **Control run** (notebook 04): the main run again, changing only random instead of length-grouped batch order.
+  - It trained smoothly. The spread of the logged training loss over the first 300 steps was 0.08 instead of 0.13.
+    Eval loss at step 150 was 0.130 instead of 0.570, and validation F1 was 0.674 instead of 0.000.
+  - It ended slightly better: eval loss 0.085 vs 0.089, validation F1 0.772 vs 0.754, test F1 0.771 vs 0.755.
+    The test difference is +0.016 [-0.005, +0.037] (p = 0.06), as large as the cleaning effect and also inside the noise.
+  - Its cost: 23% more training time (95 vs 77 min), from padding.
+
+  Lesson: length grouping saves time but changes what the model sees at each step. With a high learning rate and a
+  sorted block structure, it cost the early half of training. Our published adapter is still the pre-planned main run;
+  choosing the control now, after seeing test scores, would be selection on test. Had the two orders been compared on
+  validation first, the control would have been chosen (0.772 vs 0.754), and it is published as `runs/filtered_s42_nogroup`
+  in the model repo. The ablation and seed runs all used length grouping, so their comparisons with each other stay
+  like for like.
 - **Label cleaning gave a small gain** (+0.015 F1, CI including zero; section 5.3). We dropped 19.5% of the rows,
   but at this sample size the model seems robust to the noise we could detect.
 - **Two cleaning rules failed review and were changed.** (1) Relabelling a type conflict to the corpus-majority type
@@ -346,7 +385,7 @@ What we learned:
   rows matched anything. Reading the pairs led to the separate broad (exclude) and strict (report) rules.
 - **Lost logs.** The bundling cell of notebook 03 used a `!` shell line containing `$r`. IPython replaced it with a
   Python variable `r` left over from an earlier loop, so the zip held only one run's configs and logs. Test outputs
-  were complete. The losses of all runs are in the Hub `trainer_state.json` files; the cell is now pure Python.
+  were complete. Notebook 04 recovered the missing files from notebook 03's saved output, and the cell is now pure Python.
 - **Generation limit**: 256 new tokens cut 4 long answers (section 6).
 
 ## 8. Next steps
@@ -354,8 +393,9 @@ What we learned:
 **With one more week (same GPU):**
 - Add the cheap, validation-tuned post-processing from the error analysis: snap to sentence substrings and repeat
   mentions. Raise the generation limit to 512 and add a stop rule for loops.
-- Extend the cleaning: multi-token spurious spans, religious titles, "X सरकार" as ORG. Then repeat the ablation
-  with 3 seeds per arm, because one uncleaned seed is the weakest part of our evidence.
+- Drop length grouping (section 7). Extend the cleaning: multi-token spurious spans, religious titles, "X सरकार" as
+  ORG. Then repeat the ablation with random batch order and 3 seeds per arm, because one uncleaned seed is the
+  weakest part of our evidence.
 - Learning curve: 5k / 15k / 50k rows, to see where more noisy data stops helping.
 - Hand-label 100-200 validation sentences, to measure the label noise by type and to select checkpoints on clean labels.
 - Encoder baseline (IndicBERT / MuRIL token classification) on the same data, compared on F1, speed and cost.
