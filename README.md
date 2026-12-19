@@ -10,7 +10,7 @@ and measure whether it got better on the human-labelled test split.
 | Training set | https://huggingface.co/datasets/erharsh21/naamapadam-hi-ner-json-clean |
 | Code | https://github.com/erharsh2104/hindi-ner-json |
 | Test predictions | [`predictions.jsonl`](predictions.jsonl) (867 lines, test order) |
-| Resume | RESUME_LINK_TODO |
+| Resume | https://drive.google.com/file/d/1fSfMket87KsLHRqD4rwWyD6QtgxsgcKN/view?usp=sharing |
 
 ## Results in one table
 
